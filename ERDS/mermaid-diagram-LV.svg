@@ -1,0 +1,990 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3431.49 2503.0333333333333" width="3431.49" height="2503.0333333333333" style="--bg:#18181B;--fg:#F4F4F5;--line:#71717A;--muted:#A1A1AA;--surface:#27272A;--border:#3F3F46;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  .mono { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, monospace; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+</defs>
+<polyline class="er-relationship" data-entity1="ApplicationUser" data-entity2="CoachProfile" data-cardinality1="one" data-cardinality2="zero-one" data-identifying="true" data-label="has coach profile" points="213.2,1617.5333333333333 273.2,1617.5333333333333 273.2,657.9333333333334 533.8299999999999,657.9333333333334" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="ApplicationUser" data-entity2="TraineeProfile" data-cardinality1="one" data-cardinality2="zero-one" data-identifying="true" data-label="has trainee profile" points="213.2,1641.5333333333333 313.2,1641.5333333333333 313.2,1444.2333333333333 533.8299999999999,1444.2333333333333" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="ApplicationUser" data-entity2="CoachAssignmentRequest" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="trainee creates" points="213.2,1719.5333333333333 223.2,1719.5333333333333 223.2,2399.5333333333333 533.8299999999999,2399.5333333333333" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="ApplicationUser" data-entity2="CoachAssignmentRequest" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="coach assigned" points="213.2,1713.5333333333333 233.2,1713.5333333333333 233.2,2336.0333333333333 533.8299999999999,2336.0333333333333" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="ApplicationUser" data-entity2="CoachAssignmentRequest" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="previous coach" points="213.2,1707.5333333333333 243.2,1707.5333333333333 243.2,2272.5333333333333 533.8299999999999,2272.5333333333333" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="ApplicationUser" data-entity2="CoachTraineeRelationship" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="coach in relationship" points="213.2,1683.5333333333333 283.2,1683.5333333333333 283.2,1898.8 544.8299999999999,1898.8" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="ApplicationUser" data-entity2="CoachTraineeRelationship" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="trainee in relationship" points="213.2,1677.5333333333333 293.2,1677.5333333333333 293.2,1821.4666666666665 544.8299999999999,1821.4666666666665" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="ApplicationUser" data-entity2="TraineeComplaint" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="trainee files" points="213.2,1689.5333333333333 273.2,1689.5333333333333 273.2,2046.1333333333332 979.3699999999999,2046.1333333333332 979.3699999999999,1919.7333333333333 1076.53,1919.7333333333333" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="ApplicationUser" data-entity2="TraineeComplaint" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="filed against coach" points="213.2,1695.5333333333333 263.2,1695.5333333333333 263.2,2080.4333333333334 989.3699999999999,2080.4333333333334 989.3699999999999,1979.3333333333333 1076.53,1979.3333333333333" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="ApplicationUser" data-entity2="TraineeComplaint" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="admin resolves" points="213.2,1701.5333333333333 253.2,1701.5333333333333 253.2,2114.733333333333 999.3699999999999,2114.733333333333 999.3699999999999,2038.9333333333334 1076.53,2038.9333333333334" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="CoachTraineeRelationship" data-entity2="TraineeComplaint" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="associated relationship" points="737.8299999999999,1860.1333333333332 1076.53,1860.1333333333332" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="TraineeComplaint" data-entity2="TraineeComplaintAuditEntry" data-cardinality1="one" data-cardinality2="many" data-identifying="true" data-label="lifecycle audit entries" points="1276.1299999999999,1949.5333333333333 1566.0919999999999,1949.5333333333333 1566.0919999999999,1810.4666666666667 1646.0919999999999,1810.4666666666667" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="ApplicationUser" data-entity2="TraineeComplaintAuditEntry" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="actor creates audit" points="213.2,1671.5333333333333 303.2,1671.5333333333333 303.2,1733.1333333333332 1646.0919999999999,1733.1333333333332" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="ApplicationUser" data-entity2="Exercise" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="coach creates" points="213.2,1587.5333333333333 223.2,1587.5333333333333 223.2,112 550.3299999999999,112" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="ApplicationUser" data-entity2="CoachingPlan" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="coach author" points="213.2,1599.5333333333333 243.2,1599.5333333333333 243.2,408.66666666666663 560.23,408.66666666666663" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="ApplicationUser" data-entity2="CoachingPlan" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="trainee target" points="213.2,1593.5333333333333 233.2,1593.5333333333333 233.2,331.3333333333333 560.23,331.3333333333333" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="CoachingPlan" data-entity2="PlanDay" data-cardinality1="one" data-cardinality2="many" data-identifying="true" data-label="contains days" points="733.4300000000001,331.3333333333333 1129.77,331.3333333333333" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="PlanDay" data-entity2="PlanExercise" data-cardinality1="one" data-cardinality2="many" data-identifying="true" data-label="schedules exercises" points="1309.57,307.3333333333333 1566.0919999999999,307.3333333333333 1566.0919999999999,152.66666666666669 1674.6919999999998,152.66666666666669" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="Exercise" data-entity2="PlanExercise" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="used in plan" points="743.3299999999999,112 1674.6919999999998,112" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="PlanExercise" data-entity2="PlanExerciseSet" data-cardinality1="one" data-cardinality2="many" data-identifying="true" data-label="defines target sets" points="1828.0919999999996,132.33333333333331 2187.538,132.33333333333331" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="CoachingPlan" data-entity2="WorkoutSession" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="tracked under plan" points="733.4300000000001,408.66666666666663 769.8299999999999,408.66666666666663 769.8299999999999,473.3333333333333 1566.0919999999999,473.3333333333333 1566.0919999999999,388.6333333333333 1659.292,388.6333333333333" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="PlanDay" data-entity2="WorkoutSession" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="session for plan day" points="1309.57,355.3333333333333 1354.77,355.3333333333333 1354.77,341.6333333333333 1659.292,341.6333333333333" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="ApplicationUser" data-entity2="WorkoutSession" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="trainee logs session" points="213.2,1605.5333333333333 253.2,1605.5333333333333 253.2,507.6333333333333 1576.0919999999999,507.6333333333333 1576.0919999999999,435.6333333333333 1659.292,435.6333333333333" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="WorkoutSession" data-entity2="ExercisePerformance" data-cardinality1="one" data-cardinality2="many" data-identifying="true" data-label="records set performances" points="1845.692,388.6333333333333 2600.87,388.6333333333333 2600.87,180.33333333333331 2680.87,180.33333333333331" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="PlanExerciseSet" data-entity2="ExercisePerformance" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="performance for target set" points="2367.338,132.33333333333331 2680.87,132.33333333333331" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="ApplicationUser" data-entity2="InBodyAssessment" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="trainee assessment" points="213.2,1629.5333333333333 293.2,1629.5333333333333 293.2,1060.9333333333334 533.8299999999999,1060.9333333333334" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="ApplicationUser" data-entity2="InBodyAssessment" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="coach recorded" points="213.2,1623.5333333333333 283.2,1623.5333333333333 283.2,946.9333333333334 533.8299999999999,946.9333333333334" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="ApplicationUser" data-entity2="NutritionCalculation" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="trainee target" points="213.2,1635.5333333333333 303.2,1635.5333333333333 303.2,1244.9333333333334 979.3699999999999,1244.9333333333334 979.3699999999999,1107.5333333333333 1059.37,1107.5333333333333" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="ApplicationUser" data-entity2="NutritionCalculation" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="coach calculated" points="213.2,1647.5333333333333 323.2,1647.5333333333333 323.2,1642.5333333333333 989.3699999999999,1642.5333333333333 989.3699999999999,1211.1333333333332 1059.37,1211.1333333333332" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="ApplicationUser" data-entity2="NutritionCalculation" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="coach confirmed" points="213.2,1653.5333333333333 999.3699999999999,1653.5333333333333 999.3699999999999,1314.7333333333333 1059.37,1314.7333333333333" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="InBodyAssessment" data-entity2="NutritionCalculation" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="source biometric data" points="759.8299999999999,1003.9333333333334 1059.37,1003.9333333333334" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="ApplicationUser" data-entity2="NutritionPlan" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="trainee plan" points="213.2,1665.5333333333333 313.2,1665.5333333333333 313.2,1698.8333333333333 1576.0919999999999,1698.8333333333333 1576.0919999999999,1330.3333333333335 1646.0919999999999,1330.3333333333335" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="ApplicationUser" data-entity2="NutritionPlan" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="coach author" points="213.2,1659.5333333333333 323.2,1659.5333333333333 323.2,1687.8333333333333 1566.0919999999999,1687.8333333333333 1566.0919999999999,1244.8333333333335 1646.0919999999999,1244.8333333333335" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="NutritionCalculation" data-entity2="NutritionPlan" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="derived from calculation" points="1344.77,1159.3333333333335 1646.0919999999999,1159.3333333333335" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="NutritionPlan" data-entity2="NutritionPlan" data-cardinality1="one" data-cardinality2="zero-one" data-identifying="true" data-label="replaces previous version" points="1725.8253333333332,1073.8333333333335 1725.8253333333332,1063.8333333333335 1805.5586666666666,1063.8333333333335 1805.5586666666666,1073.8333333333335" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="NutritionPlan" data-entity2="Meal" data-cardinality1="one" data-cardinality2="many" data-identifying="true" data-label="contains planned meals" points="1885.292,1244.8333333333335 2184.238,1244.8333333333335" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="Meal" data-entity2="MealFood" data-cardinality1="one" data-cardinality2="many" data-identifying="true" data-label="composed of food items" points="2370.638,1272.5000000000002 2680.87,1272.5000000000002" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="ApplicationUser" data-entity2="FoodIntakeMeal" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="trainee intake meal" points="213.2,1611.5333333333333 263.2,1611.5333333333333 263.2,541.9333333333334 2685.27,541.9333333333334" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="Meal" data-entity2="FoodIntakeMeal" data-cardinality1="one" data-cardinality2="zero-many" data-identifying="true" data-label="references planned meal" points="2370.638,1217.1666666666667 2600.87,1217.1666666666667 2600.87,611.9333333333334 2685.27,611.9333333333334" fill="none" stroke="var(--_line)" stroke-width="1" />
+<polyline class="er-relationship" data-entity1="FoodIntakeMeal" data-entity2="FoodIntakeLog" data-cardinality1="one" data-cardinality2="many" data-identifying="true" data-label="contains logged food items" points="2871.67,576.9333333333334 3191.89,576.9333333333334" fill="none" stroke="var(--_line)" stroke-width="1" />
+<g class="entity" data-id="ApplicationUser" data-label="ApplicationUser">
+  <rect x="40" y="1581.5333333333333" width="173.2" height="144" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="40" y="1581.5333333333333" width="173.2" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="126.6" y="1598.5333333333333" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">ApplicationUser</text>
+  <line x1="40" y1="1615.5333333333333" x2="213.2" y2="1615.5333333333333" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="46" y="1619.5333333333333" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="57.155" y="1626.5333333333333" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="76.31" y="1626.5333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="205.2" y="1626.5333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Id</tspan></text>
+  <text x="48" y="1648.5333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="205.2" y="1648.5333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">FullName</tspan></text>
+  <text x="48" y="1670.5333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="205.2" y="1670.5333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Email</tspan></text>
+  <text x="48" y="1692.5333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="205.2" y="1692.5333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">UserName</tspan></text>
+  <text x="48" y="1714.5333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="205.2" y="1714.5333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CreatedAtUtc</tspan></text>
+</g>
+<g class="entity" data-id="CoachProfile" data-label="CoachProfile">
+  <rect x="533.8299999999999" y="552.9333333333334" width="193" height="210" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="533.8299999999999" y="552.9333333333334" width="193" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="630.3299999999999" y="569.9333333333334" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">CoachProfile</text>
+  <line x1="533.8299999999999" y1="586.9333333333334" x2="726.8299999999999" y2="586.9333333333334" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="539.8299999999999" y="590.9333333333334" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="550.9849999999999" y="597.9333333333334" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="570.1399999999999" y="597.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="718.8299999999999" y="597.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Id</tspan></text>
+  <rect x="539.8299999999999" y="612.9333333333334" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="550.9849999999999" y="619.9333333333334" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="570.1399999999999" y="619.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="718.8299999999999" y="619.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CoachId</tspan></text>
+  <text x="541.8299999999999" y="641.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="718.8299999999999" y="641.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">ProfessionalTitle</tspan></text>
+  <text x="541.8299999999999" y="663.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="718.8299999999999" y="663.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Bio</tspan></text>
+  <text x="541.8299999999999" y="685.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="718.8299999999999" y="685.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Qualifications</tspan></text>
+  <text x="541.8299999999999" y="707.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="718.8299999999999" y="707.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Specialties</tspan></text>
+  <text x="541.8299999999999" y="729.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="718.8299999999999" y="729.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CreatedAtUtc</tspan></text>
+  <text x="541.8299999999999" y="751.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="718.8299999999999" y="751.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">UpdatedAtUtc</tspan></text>
+</g>
+<g class="entity" data-id="TraineeProfile" data-label="TraineeProfile">
+  <rect x="533.8299999999999" y="1339.2333333333333" width="173.2" height="210" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="533.8299999999999" y="1339.2333333333333" width="173.2" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="620.43" y="1356.2333333333333" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">TraineeProfile</text>
+  <line x1="533.8299999999999" y1="1373.2333333333333" x2="707.03" y2="1373.2333333333333" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="539.8299999999999" y="1377.2333333333333" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="550.9849999999999" y="1384.2333333333333" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="570.1399999999999" y="1384.2333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="699.03" y="1384.2333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Id</tspan></text>
+  <rect x="539.8299999999999" y="1399.2333333333333" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="550.9849999999999" y="1406.2333333333333" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="570.1399999999999" y="1406.2333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="699.03" y="1406.2333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">TraineeId</tspan></text>
+  <text x="541.8299999999999" y="1428.2333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">date</tspan></text>
+  <text x="699.03" y="1428.2333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">DateOfBirth</tspan></text>
+  <text x="541.8299999999999" y="1450.2333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="699.03" y="1450.2333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">HeightCm</tspan></text>
+  <text x="541.8299999999999" y="1472.2333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="699.03" y="1472.2333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">SexCategory</tspan></text>
+  <text x="541.8299999999999" y="1494.2333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="699.03" y="1494.2333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">TimeZoneId</tspan></text>
+  <text x="541.8299999999999" y="1516.2333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="699.03" y="1516.2333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CreatedAtUtc</tspan></text>
+  <text x="541.8299999999999" y="1538.2333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="699.03" y="1538.2333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">UpdatedAtUtc</tspan></text>
+</g>
+<g class="entity" data-id="CoachAssignmentRequest" data-label="CoachAssignmentRequest">
+  <rect x="533.8299999999999" y="2209.0333333333333" width="186.4" height="254" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="533.8299999999999" y="2209.0333333333333" width="186.4" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="627.03" y="2226.0333333333333" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">CoachAssignmentRequest</text>
+  <line x1="533.8299999999999" y1="2243.0333333333333" x2="720.2299999999999" y2="2243.0333333333333" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="539.8299999999999" y="2247.0333333333333" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="550.9849999999999" y="2254.0333333333333" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="570.1399999999999" y="2254.0333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="712.2299999999999" y="2254.0333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Id</tspan></text>
+  <rect x="539.8299999999999" y="2269.0333333333333" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="550.9849999999999" y="2276.0333333333333" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="570.1399999999999" y="2276.0333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="712.2299999999999" y="2276.0333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">TraineeId</tspan></text>
+  <rect x="539.8299999999999" y="2291.0333333333333" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="550.9849999999999" y="2298.0333333333333" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="570.1399999999999" y="2298.0333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="712.2299999999999" y="2298.0333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CoachId</tspan></text>
+  <rect x="539.8299999999999" y="2313.0333333333333" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="550.9849999999999" y="2320.0333333333333" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="570.1399999999999" y="2320.0333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="712.2299999999999" y="2320.0333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CurrentCoachId</tspan></text>
+  <text x="541.8299999999999" y="2342.0333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="712.2299999999999" y="2342.0333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">RequestType</tspan></text>
+  <text x="541.8299999999999" y="2364.0333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="712.2299999999999" y="2364.0333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Status</tspan></text>
+  <text x="541.8299999999999" y="2386.0333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="712.2299999999999" y="2386.0333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Notes</tspan></text>
+  <text x="541.8299999999999" y="2408.0333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="712.2299999999999" y="2408.0333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">RejectionReason</tspan></text>
+  <text x="541.8299999999999" y="2430.0333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="712.2299999999999" y="2430.0333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CreatedAtUtc</tspan></text>
+  <text x="541.8299999999999" y="2452.0333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="712.2299999999999" y="2452.0333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">RespondedAtUtc</tspan></text>
+</g>
+<g class="entity" data-id="CoachTraineeRelationship" data-label="CoachTraineeRelationship">
+  <rect x="544.8299999999999" y="1744.1333333333332" width="193" height="232" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="544.8299999999999" y="1744.1333333333332" width="193" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="641.3299999999999" y="1761.1333333333332" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">CoachTraineeRelationship</text>
+  <line x1="544.8299999999999" y1="1778.1333333333332" x2="737.8299999999999" y2="1778.1333333333332" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="550.8299999999999" y="1782.1333333333332" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="561.9849999999999" y="1789.1333333333332" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="581.1399999999999" y="1789.1333333333332" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="729.8299999999999" y="1789.1333333333332" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Id</tspan></text>
+  <rect x="550.8299999999999" y="1804.1333333333332" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="561.9849999999999" y="1811.1333333333332" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="581.1399999999999" y="1811.1333333333332" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="729.8299999999999" y="1811.1333333333332" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CoachId</tspan></text>
+  <rect x="550.8299999999999" y="1826.1333333333332" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="561.9849999999999" y="1833.1333333333332" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="581.1399999999999" y="1833.1333333333332" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="729.8299999999999" y="1833.1333333333332" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">TraineeId</tspan></text>
+  <text x="552.8299999999999" y="1855.1333333333332" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="729.8299999999999" y="1855.1333333333332" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Status</tspan></text>
+  <text x="552.8299999999999" y="1877.1333333333332" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="729.8299999999999" y="1877.1333333333332" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">StartedAtUtc</tspan></text>
+  <text x="552.8299999999999" y="1899.1333333333332" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="729.8299999999999" y="1899.1333333333332" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">EndedAtUtc</tspan></text>
+  <text x="552.8299999999999" y="1921.1333333333332" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="729.8299999999999" y="1921.1333333333332" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">TerminationReason</tspan></text>
+  <text x="552.8299999999999" y="1943.1333333333332" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="729.8299999999999" y="1943.1333333333332" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CreatedAtUtc</tspan></text>
+  <text x="552.8299999999999" y="1965.1333333333332" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="729.8299999999999" y="1965.1333333333332" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">UpdatedAtUtc</tspan></text>
+</g>
+<g class="entity" data-id="TraineeComplaint" data-label="TraineeComplaint">
+  <rect x="1076.53" y="1800.5333333333333" width="199.6" height="298" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1076.53" y="1800.5333333333333" width="199.6" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1176.33" y="1817.5333333333333" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">TraineeComplaint</text>
+  <line x1="1076.53" y1="1834.5333333333333" x2="1276.1299999999999" y2="1834.5333333333333" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="1082.53" y="1838.5333333333333" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1093.685" y="1845.5333333333333" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="1112.84" y="1845.5333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1268.1299999999999" y="1845.5333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Id</tspan></text>
+  <rect x="1082.53" y="1860.5333333333333" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1093.685" y="1867.5333333333333" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1112.84" y="1867.5333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1268.1299999999999" y="1867.5333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">TraineeId</tspan></text>
+  <rect x="1082.53" y="1882.5333333333333" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1093.685" y="1889.5333333333333" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1112.84" y="1889.5333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1268.1299999999999" y="1889.5333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CoachId</tspan></text>
+  <rect x="1082.53" y="1904.5333333333333" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1093.685" y="1911.5333333333333" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1112.84" y="1911.5333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1268.1299999999999" y="1911.5333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">RelationshipId</tspan></text>
+  <text x="1084.53" y="1933.5333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="1268.1299999999999" y="1933.5333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Subject</tspan></text>
+  <text x="1084.53" y="1955.5333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="1268.1299999999999" y="1955.5333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Description</tspan></text>
+  <text x="1084.53" y="1977.5333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="1268.1299999999999" y="1977.5333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Status</tspan></text>
+  <text x="1084.53" y="1999.5333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="1268.1299999999999" y="1999.5333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">AdminResolution</tspan></text>
+  <rect x="1082.53" y="2014.5333333333333" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1093.685" y="2021.5333333333333" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1112.84" y="2021.5333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1268.1299999999999" y="2021.5333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">ResolvedByAdminId</tspan></text>
+  <text x="1084.53" y="2043.5333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="1268.1299999999999" y="2043.5333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">ResolvedAtUtc</tspan></text>
+  <text x="1084.53" y="2065.5333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="1268.1299999999999" y="2065.5333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CreatedAtUtc</tspan></text>
+  <text x="1084.53" y="2087.5333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="1268.1299999999999" y="2087.5333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">UpdatedAtUtc</tspan></text>
+</g>
+<g class="entity" data-id="TraineeComplaintAuditEntry" data-label="TraineeComplaintAuditEntry">
+  <rect x="1646.0919999999999" y="1655.8" width="195.93399999999997" height="232" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1646.0919999999999" y="1655.8" width="195.93399999999997" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1744.0589999999997" y="1672.8" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">TraineeComplaintAuditEntry</text>
+  <line x1="1646.0919999999999" y1="1689.8" x2="1842.0259999999998" y2="1689.8" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="1652.0919999999999" y="1693.8" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1663.2469999999998" y="1700.8" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="1682.4019999999998" y="1700.8" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1834.0259999999998" y="1700.8" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Id</tspan></text>
+  <rect x="1652.0919999999999" y="1715.8" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1663.2469999999998" y="1722.8" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1682.4019999999998" y="1722.8" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1834.0259999999998" y="1722.8" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">ComplaintId</tspan></text>
+  <rect x="1652.0919999999999" y="1737.8" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1663.2469999999998" y="1744.8" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1682.4019999999998" y="1744.8" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1834.0259999999998" y="1744.8" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">ActorId</tspan></text>
+  <text x="1654.0919999999999" y="1766.8" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="1834.0259999999998" y="1766.8" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">ActorRole</tspan></text>
+  <text x="1654.0919999999999" y="1788.8" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="1834.0259999999998" y="1788.8" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">PreviousStatus</tspan></text>
+  <text x="1654.0919999999999" y="1810.8" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="1834.0259999999998" y="1810.8" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">NewStatus</tspan></text>
+  <text x="1654.0919999999999" y="1832.8" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="1834.0259999999998" y="1832.8" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">ActionType</tspan></text>
+  <text x="1654.0919999999999" y="1854.8" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="1834.0259999999998" y="1854.8" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">ResolutionNotes</tspan></text>
+  <text x="1654.0919999999999" y="1876.8" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="1834.0259999999998" y="1876.8" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">TimestampUtc</tspan></text>
+</g>
+<g class="entity" data-id="Exercise" data-label="Exercise">
+  <rect x="550.3299999999999" y="40" width="193" height="144" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="550.3299999999999" y="40" width="193" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="646.8299999999999" y="57" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">Exercise</text>
+  <line x1="550.3299999999999" y1="74" x2="743.3299999999999" y2="74" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="556.3299999999999" y="78" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="567.4849999999999" y="85" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="586.6399999999999" y="85" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="735.3299999999999" y="85" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Id</tspan></text>
+  <text x="558.3299999999999" y="107" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="735.3299999999999" y="107" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Name</tspan></text>
+  <text x="558.3299999999999" y="129" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="735.3299999999999" y="129" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Description</tspan></text>
+  <rect x="556.3299999999999" y="144" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="567.4849999999999" y="151" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="586.6399999999999" y="151" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="735.3299999999999" y="151" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CreatedByCoachId</tspan></text>
+  <text x="558.3299999999999" y="173" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="735.3299999999999" y="173" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CreatedAtUtc</tspan></text>
+</g>
+<g class="entity" data-id="CoachingPlan" data-label="CoachingPlan">
+  <rect x="560.23" y="254" width="173.2" height="232" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="560.23" y="254" width="173.2" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="646.83" y="271" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">CoachingPlan</text>
+  <line x1="560.23" y1="288" x2="733.4300000000001" y2="288" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="566.23" y="292" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="577.385" y="299" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="596.54" y="299" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="725.4300000000001" y="299" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Id</tspan></text>
+  <text x="568.23" y="321" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="725.4300000000001" y="321" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Name</tspan></text>
+  <text x="568.23" y="343" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="725.4300000000001" y="343" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Description</tspan></text>
+  <rect x="566.23" y="358" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="577.385" y="365" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="596.54" y="365" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="725.4300000000001" y="365" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CoachId</tspan></text>
+  <rect x="566.23" y="380" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="577.385" y="387" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="596.54" y="387" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="725.4300000000001" y="387" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">TraineeId</tspan></text>
+  <text x="568.23" y="409" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">date</tspan></text>
+  <text x="725.4300000000001" y="409" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">StartDate</tspan></text>
+  <text x="568.23" y="431" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">date</tspan></text>
+  <text x="725.4300000000001" y="431" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">EndDate</tspan></text>
+  <text x="568.23" y="453" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="725.4300000000001" y="453" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Status</tspan></text>
+  <text x="568.23" y="475" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="725.4300000000001" y="475" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CreatedAtUtc</tspan></text>
+</g>
+<g class="entity" data-id="PlanDay" data-label="PlanDay">
+  <rect x="1129.77" y="259.3333333333333" width="179.79999999999998" height="144" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1129.77" y="259.3333333333333" width="179.79999999999998" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1219.67" y="276.3333333333333" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">PlanDay</text>
+  <line x1="1129.77" y1="293.3333333333333" x2="1309.57" y2="293.3333333333333" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="1135.77" y="297.3333333333333" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1146.925" y="304.3333333333333" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="1166.08" y="304.3333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1301.57" y="304.3333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Id</tspan></text>
+  <rect x="1135.77" y="319.3333333333333" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1146.925" y="326.3333333333333" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1166.08" y="326.3333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1301.57" y="326.3333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CoachingPlanId</tspan></text>
+  <text x="1137.77" y="348.3333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="1301.57" y="348.3333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Name</tspan></text>
+  <text x="1137.77" y="370.3333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1301.57" y="370.3333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Order</tspan></text>
+  <text x="1137.77" y="392.3333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1301.57" y="392.3333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">SessionsPerWeek</tspan></text>
+</g>
+<g class="entity" data-id="PlanExercise" data-label="PlanExercise">
+  <rect x="1674.6919999999998" y="71.33333333333333" width="153.39999999999998" height="122" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1674.6919999999998" y="71.33333333333333" width="153.39999999999998" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1751.3919999999998" y="88.33333333333333" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">PlanExercise</text>
+  <line x1="1674.6919999999998" y1="105.33333333333333" x2="1828.0919999999996" y2="105.33333333333333" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="1680.6919999999998" y="109.33333333333333" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1691.8469999999998" y="116.33333333333333" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="1711.0019999999997" y="116.33333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1820.0919999999996" y="116.33333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Id</tspan></text>
+  <rect x="1680.6919999999998" y="131.33333333333331" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1691.8469999999998" y="138.33333333333331" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1711.0019999999997" y="138.33333333333331" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1820.0919999999996" y="138.33333333333331" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">PlanDayId</tspan></text>
+  <rect x="1680.6919999999998" y="153.33333333333331" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1691.8469999999998" y="160.33333333333331" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1711.0019999999997" y="160.33333333333331" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1820.0919999999996" y="160.33333333333331" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">ExerciseId</tspan></text>
+  <text x="1682.6919999999998" y="182.33333333333331" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1820.0919999999996" y="182.33333333333331" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Order</tspan></text>
+</g>
+<g class="entity" data-id="PlanExerciseSet" data-label="PlanExerciseSet">
+  <rect x="2187.538" y="49.33333333333333" width="179.79999999999998" height="166" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="2187.538" y="49.33333333333333" width="179.79999999999998" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="2277.438" y="66.33333333333333" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">PlanExerciseSet</text>
+  <line x1="2187.538" y1="83.33333333333333" x2="2367.338" y2="83.33333333333333" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="2193.538" y="87.33333333333333" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="2204.693" y="94.33333333333333" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="2223.848" y="94.33333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="2359.338" y="94.33333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Id</tspan></text>
+  <rect x="2193.538" y="109.33333333333333" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="2204.693" y="116.33333333333333" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="2223.848" y="116.33333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="2359.338" y="116.33333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">PlanExerciseId</tspan></text>
+  <text x="2195.538" y="138.33333333333331" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="2359.338" y="138.33333333333331" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">SetNumber</tspan></text>
+  <text x="2195.538" y="160.33333333333331" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="2359.338" y="160.33333333333331" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">TargetMinReps</tspan></text>
+  <text x="2195.538" y="182.33333333333331" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="2359.338" y="182.33333333333331" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">TargetMaxReps</tspan></text>
+  <text x="2195.538" y="204.33333333333331" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="2359.338" y="204.33333333333331" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">TargetWeightKg</tspan></text>
+</g>
+<g class="entity" data-id="WorkoutSession" data-label="WorkoutSession">
+  <rect x="1659.292" y="294.6333333333333" width="186.4" height="188" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1659.292" y="294.6333333333333" width="186.4" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1752.492" y="311.6333333333333" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">WorkoutSession</text>
+  <line x1="1659.292" y1="328.6333333333333" x2="1845.692" y2="328.6333333333333" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="1665.292" y="332.6333333333333" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1676.447" y="339.6333333333333" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="1695.6019999999999" y="339.6333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1837.692" y="339.6333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Id</tspan></text>
+  <rect x="1665.292" y="354.6333333333333" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1676.447" y="361.6333333333333" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1695.6019999999999" y="361.6333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1837.692" y="361.6333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CoachingPlanId</tspan></text>
+  <rect x="1665.292" y="376.6333333333333" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1676.447" y="383.6333333333333" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1695.6019999999999" y="383.6333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1837.692" y="383.6333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">PlanDayId</tspan></text>
+  <rect x="1665.292" y="398.6333333333333" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1676.447" y="405.6333333333333" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1695.6019999999999" y="405.6333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1837.692" y="405.6333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">TraineeId</tspan></text>
+  <text x="1667.292" y="427.6333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="1837.692" y="427.6333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">StartedAtUtc</tspan></text>
+  <text x="1667.292" y="449.6333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="1837.692" y="449.6333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CompletedAtUtc</tspan></text>
+  <text x="1667.292" y="471.6333333333333" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="1837.692" y="471.6333333333333" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Status</tspan></text>
+</g>
+<g class="entity" data-id="ExercisePerformance" data-label="ExercisePerformance">
+  <rect x="2680.87" y="84.33333333333333" width="199.6" height="144" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="2680.87" y="84.33333333333333" width="199.6" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="2780.67" y="101.33333333333333" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">ExercisePerformance</text>
+  <line x1="2680.87" y1="118.33333333333333" x2="2880.47" y2="118.33333333333333" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="2686.87" y="122.33333333333331" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="2698.025" y="129.33333333333331" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="2717.18" y="129.33333333333331" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="2872.47" y="129.33333333333331" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Id</tspan></text>
+  <rect x="2686.87" y="144.33333333333331" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="2698.025" y="151.33333333333331" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="2717.18" y="151.33333333333331" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="2872.47" y="151.33333333333331" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">WorkoutSessionId</tspan></text>
+  <rect x="2686.87" y="166.33333333333331" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="2698.025" y="173.33333333333331" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="2717.18" y="173.33333333333331" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="2872.47" y="173.33333333333331" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">PlanExerciseSetId</tspan></text>
+  <text x="2688.87" y="195.33333333333331" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="2872.47" y="195.33333333333331" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">ActualReps</tspan></text>
+  <text x="2688.87" y="217.33333333333331" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="2872.47" y="217.33333333333331" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">ActualWeightKg</tspan></text>
+</g>
+<g class="entity" data-id="InBodyAssessment" data-label="InBodyAssessment">
+  <rect x="533.8299999999999" y="832.9333333333334" width="226" height="342" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="533.8299999999999" y="832.9333333333334" width="226" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="646.8299999999999" y="849.9333333333334" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">InBodyAssessment</text>
+  <line x1="533.8299999999999" y1="866.9333333333334" x2="759.8299999999999" y2="866.9333333333334" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="539.8299999999999" y="870.9333333333334" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="550.9849999999999" y="877.9333333333334" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="570.1399999999999" y="877.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="751.8299999999999" y="877.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Id</tspan></text>
+  <rect x="539.8299999999999" y="892.9333333333334" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="550.9849999999999" y="899.9333333333334" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="570.1399999999999" y="899.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="751.8299999999999" y="899.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">TraineeId</tspan></text>
+  <rect x="539.8299999999999" y="914.9333333333334" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="550.9849999999999" y="921.9333333333334" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="570.1399999999999" y="921.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="751.8299999999999" y="921.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">RecordedByCoachId</tspan></text>
+  <text x="541.8299999999999" y="943.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="751.8299999999999" y="943.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">WeightKg</tspan></text>
+  <text x="541.8299999999999" y="965.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="751.8299999999999" y="965.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">BodyFatPercentage</tspan></text>
+  <text x="541.8299999999999" y="987.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="751.8299999999999" y="987.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">FatMassKg</tspan></text>
+  <text x="541.8299999999999" y="1009.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="751.8299999999999" y="1009.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">SkeletalMuscleMassKg</tspan></text>
+  <text x="541.8299999999999" y="1031.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="751.8299999999999" y="1031.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Bmi</tspan></text>
+  <text x="541.8299999999999" y="1053.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="751.8299999999999" y="1053.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">VisceralFatScore</tspan></text>
+  <text x="541.8299999999999" y="1075.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="751.8299999999999" y="1075.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">TotalBodyWaterKg</tspan></text>
+  <text x="541.8299999999999" y="1097.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="751.8299999999999" y="1097.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">DeviceReportedBmrKcal</tspan></text>
+  <text x="541.8299999999999" y="1119.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="751.8299999999999" y="1119.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">MeasuredAtUtc</tspan></text>
+  <text x="541.8299999999999" y="1141.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="751.8299999999999" y="1141.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CreatedAtUtc</tspan></text>
+  <text x="541.8299999999999" y="1163.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="751.8299999999999" y="1163.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">UpdatedAtUtc</tspan></text>
+</g>
+<g class="entity" data-id="NutritionCalculation" data-label="NutritionCalculation">
+  <rect x="1059.37" y="900.3333333333334" width="285.4" height="518" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1059.37" y="900.3333333333334" width="285.4" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1202.07" y="917.3333333333334" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">NutritionCalculation</text>
+  <line x1="1059.37" y1="934.3333333333334" x2="1344.77" y2="934.3333333333334" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="1065.37" y="938.3333333333334" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1076.5249999999999" y="945.3333333333334" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="1095.6799999999998" y="945.3333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1336.77" y="945.3333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Id</tspan></text>
+  <rect x="1065.37" y="960.3333333333334" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1076.5249999999999" y="967.3333333333334" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1095.6799999999998" y="967.3333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1336.77" y="967.3333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">TraineeId</tspan></text>
+  <rect x="1065.37" y="982.3333333333334" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1076.5249999999999" y="989.3333333333334" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1095.6799999999998" y="989.3333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1336.77" y="989.3333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CoachId</tspan></text>
+  <rect x="1065.37" y="1004.3333333333334" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1076.5249999999999" y="1011.3333333333334" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1095.6799999999998" y="1011.3333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1336.77" y="1011.3333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">InBodyAssessmentId</tspan></text>
+  <text x="1067.37" y="1033.3333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="1336.77" y="1033.3333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">InBodyAssessmentMeasuredAtUtc</tspan></text>
+  <text x="1067.37" y="1055.3333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">boolean</tspan></text>
+  <text x="1336.77" y="1055.3333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">StaleAssessmentOverride</tspan></text>
+  <text x="1067.37" y="1077.3333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="1336.77" y="1077.3333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">WeightKg</tspan></text>
+  <text x="1067.37" y="1099.3333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="1336.77" y="1099.3333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">DeviceReportedBmrKcal</tspan></text>
+  <text x="1067.37" y="1121.3333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="1336.77" y="1121.3333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">ActivityFactor</tspan></text>
+  <text x="1067.37" y="1143.3333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="1336.77" y="1143.3333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">GoalAdjustmentPercent</tspan></text>
+  <text x="1067.37" y="1165.3333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="1336.77" y="1165.3333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">ProteinFactorGPerKg</tspan></text>
+  <text x="1067.37" y="1187.3333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="1336.77" y="1187.3333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">FatFactorGPerKg</tspan></text>
+  <text x="1067.37" y="1209.3333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="1336.77" y="1209.3333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">TdeeKcal</tspan></text>
+  <text x="1067.37" y="1231.3333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="1336.77" y="1231.3333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">TargetCalories</tspan></text>
+  <text x="1067.37" y="1253.3333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="1336.77" y="1253.3333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">ProteinGrams</tspan></text>
+  <text x="1067.37" y="1275.3333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="1336.77" y="1275.3333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">FatGrams</tspan></text>
+  <text x="1067.37" y="1297.3333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="1336.77" y="1297.3333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CarbohydrateGrams</tspan></text>
+  <text x="1067.37" y="1319.3333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="1336.77" y="1319.3333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">MethodVersion</tspan></text>
+  <text x="1067.37" y="1341.3333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="1336.77" y="1341.3333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CalculatedAtUtc</tspan></text>
+  <text x="1067.37" y="1363.3333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">boolean</tspan></text>
+  <text x="1336.77" y="1363.3333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">IsConfirmed</tspan></text>
+  <rect x="1065.37" y="1378.3333333333335" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1076.5249999999999" y="1385.3333333333335" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1095.6799999999998" y="1385.3333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1336.77" y="1385.3333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">ConfirmedByCoachId</tspan></text>
+  <text x="1067.37" y="1407.3333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="1336.77" y="1407.3333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">ConfirmedAtUtc</tspan></text>
+</g>
+<g class="entity" data-id="NutritionPlan" data-label="NutritionPlan">
+  <rect x="1646.0919999999999" y="1073.8333333333335" width="239.2" height="342" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="1646.0919999999999" y="1073.8333333333335" width="239.2" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="1765.6919999999998" y="1090.8333333333335" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">NutritionPlan</text>
+  <line x1="1646.0919999999999" y1="1107.8333333333335" x2="1885.292" y2="1107.8333333333335" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="1652.0919999999999" y="1111.8333333333335" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1663.2469999999998" y="1118.8333333333335" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="1682.4019999999998" y="1118.8333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1877.292" y="1118.8333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Id</tspan></text>
+  <rect x="1652.0919999999999" y="1133.8333333333335" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1663.2469999999998" y="1140.8333333333335" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1682.4019999999998" y="1140.8333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1877.292" y="1140.8333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">TraineeId</tspan></text>
+  <rect x="1652.0919999999999" y="1155.8333333333335" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1663.2469999999998" y="1162.8333333333335" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1682.4019999999998" y="1162.8333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1877.292" y="1162.8333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CoachId</tspan></text>
+  <rect x="1652.0919999999999" y="1177.8333333333335" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1663.2469999999998" y="1184.8333333333335" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1682.4019999999998" y="1184.8333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1877.292" y="1184.8333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">NutritionCalculationId</tspan></text>
+  <rect x="1652.0919999999999" y="1199.8333333333335" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="1663.2469999999998" y="1206.8333333333335" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="1682.4019999999998" y="1206.8333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="1877.292" y="1206.8333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">ReplacesNutritionPlanId</tspan></text>
+  <text x="1654.0919999999999" y="1228.8333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">date</tspan></text>
+  <text x="1877.292" y="1228.8333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">StartDate</tspan></text>
+  <text x="1654.0919999999999" y="1250.8333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">date</tspan></text>
+  <text x="1877.292" y="1250.8333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">EndDate</tspan></text>
+  <text x="1654.0919999999999" y="1272.8333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="1877.292" y="1272.8333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Status</tspan></text>
+  <text x="1654.0919999999999" y="1294.8333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="1877.292" y="1294.8333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">TargetCalories</tspan></text>
+  <text x="1654.0919999999999" y="1316.8333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="1877.292" y="1316.8333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">ProteinGrams</tspan></text>
+  <text x="1654.0919999999999" y="1338.8333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="1877.292" y="1338.8333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">FatGrams</tspan></text>
+  <text x="1654.0919999999999" y="1360.8333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="1877.292" y="1360.8333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CarbohydrateGrams</tspan></text>
+  <text x="1654.0919999999999" y="1382.8333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="1877.292" y="1382.8333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CreatedAtUtc</tspan></text>
+  <text x="1654.0919999999999" y="1404.8333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="1877.292" y="1404.8333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">UpdatedAtUtc</tspan></text>
+</g>
+<g class="entity" data-id="Meal" data-label="Meal">
+  <rect x="2184.238" y="1161.8333333333335" width="186.4" height="166" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="2184.238" y="1161.8333333333335" width="186.4" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="2277.4379999999996" y="1178.8333333333335" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">Meal</text>
+  <line x1="2184.238" y1="1195.8333333333335" x2="2370.638" y2="1195.8333333333335" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="2190.238" y="1199.8333333333335" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="2201.393" y="1206.8333333333335" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="2220.548" y="1206.8333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="2362.638" y="1206.8333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Id</tspan></text>
+  <rect x="2190.238" y="1221.8333333333335" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="2201.393" y="1228.8333333333335" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="2220.548" y="1228.8333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="2362.638" y="1228.8333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">NutritionPlanId</tspan></text>
+  <text x="2192.238" y="1250.8333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="2362.638" y="1250.8333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Name</tspan></text>
+  <text x="2192.238" y="1272.8333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="2362.638" y="1272.8333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">TimeLabel</tspan></text>
+  <text x="2192.238" y="1294.8333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="2362.638" y="1294.8333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Notes</tspan></text>
+  <text x="2192.238" y="1316.8333333333335" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="2362.638" y="1316.8333333333335" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">SortOrder</tspan></text>
+</g>
+<g class="entity" data-id="MealFood" data-label="MealFood">
+  <rect x="2680.87" y="1156.5000000000002" width="199.6" height="232" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="2680.87" y="1156.5000000000002" width="199.6" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="2780.67" y="1173.5000000000002" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">MealFood</text>
+  <line x1="2680.87" y1="1190.5000000000002" x2="2880.47" y2="1190.5000000000002" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="2686.87" y="1194.5000000000002" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="2698.025" y="1201.5000000000002" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="2717.18" y="1201.5000000000002" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="2872.47" y="1201.5000000000002" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Id</tspan></text>
+  <rect x="2686.87" y="1216.5000000000002" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="2698.025" y="1223.5000000000002" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="2717.18" y="1223.5000000000002" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="2872.47" y="1223.5000000000002" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">MealId</tspan></text>
+  <text x="2688.87" y="1245.5000000000002" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="2872.47" y="1245.5000000000002" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">FoodName</tspan></text>
+  <text x="2688.87" y="1267.5000000000002" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="2872.47" y="1267.5000000000002" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Quantity</tspan></text>
+  <text x="2688.87" y="1289.5000000000002" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="2872.47" y="1289.5000000000002" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Unit</tspan></text>
+  <text x="2688.87" y="1311.5000000000002" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="2872.47" y="1311.5000000000002" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Calories</tspan></text>
+  <text x="2688.87" y="1333.5000000000002" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="2872.47" y="1333.5000000000002" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">ProteinGrams</tspan></text>
+  <text x="2688.87" y="1355.5000000000002" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="2872.47" y="1355.5000000000002" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CarbohydrateGrams</tspan></text>
+  <text x="2688.87" y="1377.5000000000002" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="2872.47" y="1377.5000000000002" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">FatGrams</tspan></text>
+</g>
+<g class="entity" data-id="FoodIntakeMeal" data-label="FoodIntakeMeal">
+  <rect x="2685.27" y="471.93333333333334" width="186.4" height="210" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="2685.27" y="471.93333333333334" width="186.4" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="2778.47" y="488.93333333333334" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">FoodIntakeMeal</text>
+  <line x1="2685.27" y1="505.93333333333334" x2="2871.67" y2="505.93333333333334" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="2691.27" y="509.9333333333334" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="2702.425" y="516.9333333333334" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="2721.58" y="516.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="2863.67" y="516.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Id</tspan></text>
+  <rect x="2691.27" y="531.9333333333334" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="2702.425" y="538.9333333333334" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="2721.58" y="538.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="2863.67" y="538.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">TraineeId</tspan></text>
+  <rect x="2691.27" y="553.9333333333334" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="2702.425" y="560.9333333333334" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="2721.58" y="560.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="2863.67" y="560.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">PlannedMealId</tspan></text>
+  <text x="2693.27" y="582.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="2863.67" y="582.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">MealNameSnapshot</tspan></text>
+  <text x="2693.27" y="604.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="2863.67" y="604.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">ConsumedAtUtc</tspan></text>
+  <text x="2693.27" y="626.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="2863.67" y="626.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Notes</tspan></text>
+  <text x="2693.27" y="648.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="2863.67" y="648.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CreatedAtUtc</tspan></text>
+  <text x="2693.27" y="670.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">datetime</tspan></text>
+  <text x="2863.67" y="670.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">UpdatedAtUtc</tspan></text>
+</g>
+<g class="entity" data-id="FoodIntakeLog" data-label="FoodIntakeLog">
+  <rect x="3191.89" y="460.93333333333334" width="199.6" height="232" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <rect x="3191.89" y="460.93333333333334" width="199.6" height="34" rx="0" ry="0" fill="var(--_group-hdr)" stroke="var(--_node-stroke)" stroke-width="1" />
+  <text x="3291.69" y="477.93333333333334" text-anchor="middle" font-size="13" font-weight="700" fill="var(--_text)" dy="4.55">FoodIntakeLog</text>
+  <line x1="3191.89" y1="494.93333333333334" x2="3391.49" y2="494.93333333333334" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <rect x="3197.89" y="498.93333333333334" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="3209.045" y="505.93333333333334" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">PK</text>
+  <text x="3228.2" y="505.93333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="3383.49" y="505.93333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Id</tspan></text>
+  <rect x="3197.89" y="520.9333333333334" width="22.31" height="14" rx="2" ry="2" fill="var(--_key-badge)" />
+  <text x="3209.045" y="527.9333333333334" text-anchor="middle" dy="0.35em" font-size="9" font-weight="600" fill="var(--_text-sec)">FK</text>
+  <text x="3228.2" y="527.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">int</tspan></text>
+  <text x="3383.49" y="527.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">FoodIntakeMealId</tspan></text>
+  <text x="3199.89" y="549.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="3383.49" y="549.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">FoodNameSnapshot</tspan></text>
+  <text x="3199.89" y="571.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="3383.49" y="571.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Quantity</tspan></text>
+  <text x="3199.89" y="593.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">string</tspan></text>
+  <text x="3383.49" y="593.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Unit</tspan></text>
+  <text x="3199.89" y="615.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="3383.49" y="615.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">Calories</tspan></text>
+  <text x="3199.89" y="637.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="3383.49" y="637.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">ProteinGrams</tspan></text>
+  <text x="3199.89" y="659.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="3383.49" y="659.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">CarbohydrateGrams</tspan></text>
+  <text x="3199.89" y="681.9333333333334" class="mono" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-muted)">decimal</tspan></text>
+  <text x="3383.49" y="681.9333333333334" class="mono" text-anchor="end" dy="0.35em" font-size="11" font-weight="400"><tspan fill="var(--_text-sec)">FatGrams</tspan></text>
+</g>
+<line x1="217.2" y1="1611.5333333333333" x2="217.2" y2="1623.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="221.2" y1="1611.5333333333333" x2="221.2" y2="1623.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="529.8299999999999" y1="663.9333333333334" x2="529.8299999999999" y2="651.9333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="525.8299999999999" y1="663.9333333333334" x2="525.8299999999999" y2="651.9333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="521.8299999999999" cy="657.9333333333334" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="217.2" y1="1635.5333333333333" x2="217.2" y2="1647.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="221.2" y1="1635.5333333333333" x2="221.2" y2="1647.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="529.8299999999999" y1="1450.2333333333333" x2="529.8299999999999" y2="1438.2333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="525.8299999999999" y1="1450.2333333333333" x2="525.8299999999999" y2="1438.2333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="521.8299999999999" cy="1444.2333333333333" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="217.2" y1="1713.5333333333333" x2="217.2" y2="1725.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="221.2" y1="1713.5333333333333" x2="221.2" y2="1725.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="529.8299999999999" y1="2406.5333333333333" x2="517.8299999999999" y2="2399.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="529.8299999999999" y1="2399.5333333333333" x2="517.8299999999999" y2="2399.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="529.8299999999999" y1="2392.5333333333333" x2="517.8299999999999" y2="2399.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="513.8299999999999" cy="2399.5333333333333" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="217.2" y1="1707.5333333333333" x2="217.2" y2="1719.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="221.2" y1="1707.5333333333333" x2="221.2" y2="1719.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="529.8299999999999" y1="2343.0333333333333" x2="517.8299999999999" y2="2336.0333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="529.8299999999999" y1="2336.0333333333333" x2="517.8299999999999" y2="2336.0333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="529.8299999999999" y1="2329.0333333333333" x2="517.8299999999999" y2="2336.0333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="513.8299999999999" cy="2336.0333333333333" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="217.2" y1="1701.5333333333333" x2="217.2" y2="1713.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="221.2" y1="1701.5333333333333" x2="221.2" y2="1713.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="529.8299999999999" y1="2279.5333333333333" x2="517.8299999999999" y2="2272.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="529.8299999999999" y1="2272.5333333333333" x2="517.8299999999999" y2="2272.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="529.8299999999999" y1="2265.5333333333333" x2="517.8299999999999" y2="2272.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="513.8299999999999" cy="2272.5333333333333" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="217.2" y1="1677.5333333333333" x2="217.2" y2="1689.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="221.2" y1="1677.5333333333333" x2="221.2" y2="1689.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="540.8299999999999" y1="1905.8" x2="528.8299999999999" y2="1898.8" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="540.8299999999999" y1="1898.8" x2="528.8299999999999" y2="1898.8" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="540.8299999999999" y1="1891.8" x2="528.8299999999999" y2="1898.8" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="524.8299999999999" cy="1898.8" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="217.2" y1="1671.5333333333333" x2="217.2" y2="1683.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="221.2" y1="1671.5333333333333" x2="221.2" y2="1683.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="540.8299999999999" y1="1828.4666666666665" x2="528.8299999999999" y2="1821.4666666666665" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="540.8299999999999" y1="1821.4666666666665" x2="528.8299999999999" y2="1821.4666666666665" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="540.8299999999999" y1="1814.4666666666665" x2="528.8299999999999" y2="1821.4666666666665" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="524.8299999999999" cy="1821.4666666666665" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="217.2" y1="1683.5333333333333" x2="217.2" y2="1695.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="221.2" y1="1683.5333333333333" x2="221.2" y2="1695.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1072.53" y1="1926.7333333333333" x2="1060.53" y2="1919.7333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1072.53" y1="1919.7333333333333" x2="1060.53" y2="1919.7333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1072.53" y1="1912.7333333333333" x2="1060.53" y2="1919.7333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1056.53" cy="1919.7333333333333" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="217.2" y1="1689.5333333333333" x2="217.2" y2="1701.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="221.2" y1="1689.5333333333333" x2="221.2" y2="1701.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1072.53" y1="1986.3333333333333" x2="1060.53" y2="1979.3333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1072.53" y1="1979.3333333333333" x2="1060.53" y2="1979.3333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1072.53" y1="1972.3333333333333" x2="1060.53" y2="1979.3333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1056.53" cy="1979.3333333333333" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="217.2" y1="1695.5333333333333" x2="217.2" y2="1707.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="221.2" y1="1695.5333333333333" x2="221.2" y2="1707.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1072.53" y1="2045.9333333333334" x2="1060.53" y2="2038.9333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1072.53" y1="2038.9333333333334" x2="1060.53" y2="2038.9333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1072.53" y1="2031.9333333333334" x2="1060.53" y2="2038.9333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1056.53" cy="2038.9333333333334" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="741.8299999999999" y1="1854.1333333333332" x2="741.8299999999999" y2="1866.1333333333332" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="745.8299999999999" y1="1854.1333333333332" x2="745.8299999999999" y2="1866.1333333333332" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1072.53" y1="1867.1333333333332" x2="1060.53" y2="1860.1333333333332" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1072.53" y1="1860.1333333333332" x2="1060.53" y2="1860.1333333333332" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1072.53" y1="1853.1333333333332" x2="1060.53" y2="1860.1333333333332" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1056.53" cy="1860.1333333333332" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1280.1299999999999" y1="1943.5333333333333" x2="1280.1299999999999" y2="1955.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1284.1299999999999" y1="1943.5333333333333" x2="1284.1299999999999" y2="1955.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1642.0919999999999" y1="1817.4666666666667" x2="1630.0919999999999" y2="1810.4666666666667" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1642.0919999999999" y1="1810.4666666666667" x2="1630.0919999999999" y2="1810.4666666666667" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1642.0919999999999" y1="1803.4666666666667" x2="1630.0919999999999" y2="1810.4666666666667" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="217.2" y1="1665.5333333333333" x2="217.2" y2="1677.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="221.2" y1="1665.5333333333333" x2="221.2" y2="1677.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1642.0919999999999" y1="1740.1333333333332" x2="1630.0919999999999" y2="1733.1333333333332" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1642.0919999999999" y1="1733.1333333333332" x2="1630.0919999999999" y2="1733.1333333333332" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1642.0919999999999" y1="1726.1333333333332" x2="1630.0919999999999" y2="1733.1333333333332" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1626.0919999999999" cy="1733.1333333333332" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="217.2" y1="1581.5333333333333" x2="217.2" y2="1593.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="221.2" y1="1581.5333333333333" x2="221.2" y2="1593.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="546.3299999999999" y1="119" x2="534.3299999999999" y2="112" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="546.3299999999999" y1="112" x2="534.3299999999999" y2="112" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="546.3299999999999" y1="105" x2="534.3299999999999" y2="112" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="530.3299999999999" cy="112" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="217.2" y1="1593.5333333333333" x2="217.2" y2="1605.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="221.2" y1="1593.5333333333333" x2="221.2" y2="1605.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="556.23" y1="415.66666666666663" x2="544.23" y2="408.66666666666663" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="556.23" y1="408.66666666666663" x2="544.23" y2="408.66666666666663" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="556.23" y1="401.66666666666663" x2="544.23" y2="408.66666666666663" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="540.23" cy="408.66666666666663" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="217.2" y1="1587.5333333333333" x2="217.2" y2="1599.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="221.2" y1="1587.5333333333333" x2="221.2" y2="1599.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="556.23" y1="338.3333333333333" x2="544.23" y2="331.3333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="556.23" y1="331.3333333333333" x2="544.23" y2="331.3333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="556.23" y1="324.3333333333333" x2="544.23" y2="331.3333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="540.23" cy="331.3333333333333" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="737.4300000000001" y1="325.3333333333333" x2="737.4300000000001" y2="337.3333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="741.4300000000001" y1="325.3333333333333" x2="741.4300000000001" y2="337.3333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1125.77" y1="338.3333333333333" x2="1113.77" y2="331.3333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1125.77" y1="331.3333333333333" x2="1113.77" y2="331.3333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1125.77" y1="324.3333333333333" x2="1113.77" y2="331.3333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1313.57" y1="301.3333333333333" x2="1313.57" y2="313.3333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1317.57" y1="301.3333333333333" x2="1317.57" y2="313.3333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1670.6919999999998" y1="159.66666666666669" x2="1658.6919999999998" y2="152.66666666666669" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1670.6919999999998" y1="152.66666666666669" x2="1658.6919999999998" y2="152.66666666666669" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1670.6919999999998" y1="145.66666666666669" x2="1658.6919999999998" y2="152.66666666666669" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="747.3299999999999" y1="106" x2="747.3299999999999" y2="118" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="751.3299999999999" y1="106" x2="751.3299999999999" y2="118" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1670.6919999999998" y1="119" x2="1658.6919999999998" y2="112" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1670.6919999999998" y1="112" x2="1658.6919999999998" y2="112" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1670.6919999999998" y1="105" x2="1658.6919999999998" y2="112" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1654.6919999999998" cy="112" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1832.0919999999996" y1="126.33333333333331" x2="1832.0919999999996" y2="138.33333333333331" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1836.0919999999996" y1="126.33333333333331" x2="1836.0919999999996" y2="138.33333333333331" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2183.538" y1="139.33333333333331" x2="2171.538" y2="132.33333333333331" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2183.538" y1="132.33333333333331" x2="2171.538" y2="132.33333333333331" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2183.538" y1="125.33333333333331" x2="2171.538" y2="132.33333333333331" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="737.4300000000001" y1="402.66666666666663" x2="737.4300000000001" y2="414.66666666666663" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="741.4300000000001" y1="402.66666666666663" x2="741.4300000000001" y2="414.66666666666663" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1655.292" y1="395.6333333333333" x2="1643.292" y2="388.6333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1655.292" y1="388.6333333333333" x2="1643.292" y2="388.6333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1655.292" y1="381.6333333333333" x2="1643.292" y2="388.6333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1639.292" cy="388.6333333333333" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1313.57" y1="349.3333333333333" x2="1313.57" y2="361.3333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1317.57" y1="349.3333333333333" x2="1317.57" y2="361.3333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1655.292" y1="348.6333333333333" x2="1643.292" y2="341.6333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1655.292" y1="341.6333333333333" x2="1643.292" y2="341.6333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1655.292" y1="334.6333333333333" x2="1643.292" y2="341.6333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1639.292" cy="341.6333333333333" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="217.2" y1="1599.5333333333333" x2="217.2" y2="1611.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="221.2" y1="1599.5333333333333" x2="221.2" y2="1611.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1655.292" y1="442.6333333333333" x2="1643.292" y2="435.6333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1655.292" y1="435.6333333333333" x2="1643.292" y2="435.6333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1655.292" y1="428.6333333333333" x2="1643.292" y2="435.6333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1639.292" cy="435.6333333333333" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1849.692" y1="382.6333333333333" x2="1849.692" y2="394.6333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1853.692" y1="382.6333333333333" x2="1853.692" y2="394.6333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2676.87" y1="187.33333333333331" x2="2664.87" y2="180.33333333333331" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2676.87" y1="180.33333333333331" x2="2664.87" y2="180.33333333333331" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2676.87" y1="173.33333333333331" x2="2664.87" y2="180.33333333333331" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2371.338" y1="126.33333333333331" x2="2371.338" y2="138.33333333333331" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2375.338" y1="126.33333333333331" x2="2375.338" y2="138.33333333333331" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2676.87" y1="139.33333333333331" x2="2664.87" y2="132.33333333333331" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2676.87" y1="132.33333333333331" x2="2664.87" y2="132.33333333333331" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2676.87" y1="125.33333333333331" x2="2664.87" y2="132.33333333333331" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="2660.87" cy="132.33333333333331" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="217.2" y1="1623.5333333333333" x2="217.2" y2="1635.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="221.2" y1="1623.5333333333333" x2="221.2" y2="1635.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="529.8299999999999" y1="1067.9333333333334" x2="517.8299999999999" y2="1060.9333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="529.8299999999999" y1="1060.9333333333334" x2="517.8299999999999" y2="1060.9333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="529.8299999999999" y1="1053.9333333333334" x2="517.8299999999999" y2="1060.9333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="513.8299999999999" cy="1060.9333333333334" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="217.2" y1="1617.5333333333333" x2="217.2" y2="1629.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="221.2" y1="1617.5333333333333" x2="221.2" y2="1629.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="529.8299999999999" y1="953.9333333333334" x2="517.8299999999999" y2="946.9333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="529.8299999999999" y1="946.9333333333334" x2="517.8299999999999" y2="946.9333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="529.8299999999999" y1="939.9333333333334" x2="517.8299999999999" y2="946.9333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="513.8299999999999" cy="946.9333333333334" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="217.2" y1="1629.5333333333333" x2="217.2" y2="1641.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="221.2" y1="1629.5333333333333" x2="221.2" y2="1641.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1055.37" y1="1114.5333333333333" x2="1043.37" y2="1107.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1055.37" y1="1107.5333333333333" x2="1043.37" y2="1107.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1055.37" y1="1100.5333333333333" x2="1043.37" y2="1107.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1039.37" cy="1107.5333333333333" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="217.2" y1="1641.5333333333333" x2="217.2" y2="1653.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="221.2" y1="1641.5333333333333" x2="221.2" y2="1653.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1055.37" y1="1218.1333333333332" x2="1043.37" y2="1211.1333333333332" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1055.37" y1="1211.1333333333332" x2="1043.37" y2="1211.1333333333332" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1055.37" y1="1204.1333333333332" x2="1043.37" y2="1211.1333333333332" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1039.37" cy="1211.1333333333332" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="217.2" y1="1647.5333333333333" x2="217.2" y2="1659.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="221.2" y1="1647.5333333333333" x2="221.2" y2="1659.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1055.37" y1="1321.7333333333333" x2="1043.37" y2="1314.7333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1055.37" y1="1314.7333333333333" x2="1043.37" y2="1314.7333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1055.37" y1="1307.7333333333333" x2="1043.37" y2="1314.7333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1039.37" cy="1314.7333333333333" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="763.8299999999999" y1="997.9333333333334" x2="763.8299999999999" y2="1009.9333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="767.8299999999999" y1="997.9333333333334" x2="767.8299999999999" y2="1009.9333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1055.37" y1="1010.9333333333334" x2="1043.37" y2="1003.9333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1055.37" y1="1003.9333333333334" x2="1043.37" y2="1003.9333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1055.37" y1="996.9333333333334" x2="1043.37" y2="1003.9333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1039.37" cy="1003.9333333333334" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="217.2" y1="1659.5333333333333" x2="217.2" y2="1671.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="221.2" y1="1659.5333333333333" x2="221.2" y2="1671.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1642.0919999999999" y1="1337.3333333333335" x2="1630.0919999999999" y2="1330.3333333333335" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1642.0919999999999" y1="1330.3333333333335" x2="1630.0919999999999" y2="1330.3333333333335" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1642.0919999999999" y1="1323.3333333333335" x2="1630.0919999999999" y2="1330.3333333333335" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1626.0919999999999" cy="1330.3333333333335" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="217.2" y1="1653.5333333333333" x2="217.2" y2="1665.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="221.2" y1="1653.5333333333333" x2="221.2" y2="1665.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1642.0919999999999" y1="1251.8333333333335" x2="1630.0919999999999" y2="1244.8333333333335" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1642.0919999999999" y1="1244.8333333333335" x2="1630.0919999999999" y2="1244.8333333333335" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1642.0919999999999" y1="1237.8333333333335" x2="1630.0919999999999" y2="1244.8333333333335" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1626.0919999999999" cy="1244.8333333333335" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1348.77" y1="1153.3333333333335" x2="1348.77" y2="1165.3333333333335" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1352.77" y1="1153.3333333333335" x2="1352.77" y2="1165.3333333333335" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1642.0919999999999" y1="1166.3333333333335" x2="1630.0919999999999" y2="1159.3333333333335" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1642.0919999999999" y1="1159.3333333333335" x2="1630.0919999999999" y2="1159.3333333333335" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1642.0919999999999" y1="1152.3333333333335" x2="1630.0919999999999" y2="1159.3333333333335" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1626.0919999999999" cy="1159.3333333333335" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1719.8253333333332" y1="1069.8333333333335" x2="1731.8253333333332" y2="1069.8333333333335" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1719.8253333333332" y1="1065.8333333333335" x2="1731.8253333333332" y2="1065.8333333333335" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1799.5586666666666" y1="1069.8333333333335" x2="1811.5586666666666" y2="1069.8333333333335" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1799.5586666666666" y1="1065.8333333333335" x2="1811.5586666666666" y2="1065.8333333333335" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="1805.5586666666666" cy="1061.8333333333335" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1889.292" y1="1238.8333333333335" x2="1889.292" y2="1250.8333333333335" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="1893.292" y1="1238.8333333333335" x2="1893.292" y2="1250.8333333333335" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2180.238" y1="1251.8333333333335" x2="2168.238" y2="1244.8333333333335" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2180.238" y1="1244.8333333333335" x2="2168.238" y2="1244.8333333333335" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2180.238" y1="1237.8333333333335" x2="2168.238" y2="1244.8333333333335" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2374.638" y1="1266.5000000000002" x2="2374.638" y2="1278.5000000000002" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2378.638" y1="1266.5000000000002" x2="2378.638" y2="1278.5000000000002" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2676.87" y1="1279.5000000000002" x2="2664.87" y2="1272.5000000000002" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2676.87" y1="1272.5000000000002" x2="2664.87" y2="1272.5000000000002" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2676.87" y1="1265.5000000000002" x2="2664.87" y2="1272.5000000000002" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="217.2" y1="1605.5333333333333" x2="217.2" y2="1617.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="221.2" y1="1605.5333333333333" x2="221.2" y2="1617.5333333333333" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2681.27" y1="548.9333333333334" x2="2669.27" y2="541.9333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2681.27" y1="541.9333333333334" x2="2669.27" y2="541.9333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2681.27" y1="534.9333333333334" x2="2669.27" y2="541.9333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="2665.27" cy="541.9333333333334" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2374.638" y1="1211.1666666666667" x2="2374.638" y2="1223.1666666666667" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2378.638" y1="1211.1666666666667" x2="2378.638" y2="1223.1666666666667" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2681.27" y1="618.9333333333334" x2="2669.27" y2="611.9333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2681.27" y1="611.9333333333334" x2="2669.27" y2="611.9333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2681.27" y1="604.9333333333334" x2="2669.27" y2="611.9333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<circle cx="2665.27" cy="611.9333333333334" r="4" fill="var(--bg)" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2875.67" y1="570.9333333333334" x2="2875.67" y2="582.9333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="2879.67" y1="570.9333333333334" x2="2879.67" y2="582.9333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="3187.89" y1="583.9333333333334" x2="3175.89" y2="576.9333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="3187.89" y1="576.9333333333334" x2="3175.89" y2="576.9333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<line x1="3187.89" y1="569.9333333333334" x2="3175.89" y2="576.9333333333334" stroke="var(--_line)" stroke-width="1.25" />
+<rect x="227.98299999999998" y="1027.2683333333334" width="90.43400000000003" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="273.2" y="1037.4183333333335" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">has coach profile</text>
+<rect x="266.20099999999996" y="1472.4183333333333" width="93.99800000000003" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="313.2" y="1482.5683333333334" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">has trainee profile</text>
+<rect x="182.438" y="2199.6983333333333" width="81.524" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="223.2" y="2209.8483333333334" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">trainee creates</text>
+<rect x="190.65599999999998" y="2154.9483333333333" width="85.08800000000002" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="233.2" y="2165.0983333333334" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">coach assigned</text>
+<rect x="201.25" y="2110.1983333333333" width="83.9" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="243.2" y="2120.3483333333334" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">previous coach</text>
+<rect x="229.66699999999997" y="1876.8316666666665" width="107.06600000000003" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="283.2" y="1886.9816666666666" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">coach in relationship</text>
+<rect x="251.7333333333334" y="1811.3166666666664" width="110.63000000000001" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="307.0483333333334" y="1821.4666666666665" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">trainee in relationship</text>
+<rect x="497.91299999999984" y="2035.9833333333331" width="63.704000000000015" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="529.7649999999999" y="2046.1333333333332" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">trainee files</text>
+<rect x="454.778" y="2070.2833333333333" width="96.37400000000002" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="502.96500000000003" y="2080.4333333333334" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">filed against coach</text>
+<rect x="435.4029999999999" y="2104.583333333333" width="81.524" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="476.1649999999999" y="2114.733333333333" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">admin resolves</text>
+<rect x="847.41" y="1849.9833333333331" width="119.54" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="907.18" y="1860.1333333333332" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">associated relationship</text>
+<rect x="1476.5173333333332" y="1939.3833333333332" width="108.25400000000002" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="1530.6443333333332" y="1949.5333333333333" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">lifecycle audit entries</text>
+<rect x="850.0649999999999" y="1722.9833333333331" width="97.56200000000003" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="898.846" y="1733.1333333333332" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">actor creates audit</text>
+<rect x="184.21999999999997" y="681.0516666666667" width="77.96000000000001" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="223.2" y="691.2016666666667" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">coach creates</text>
+<rect x="207.19" y="850.435" width="72.02000000000001" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="243.2" y="860.5849999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">coach author</text>
+<rect x="197.19" y="798.7683333333333" width="72.02000000000001" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="233.2" y="808.9183333333333" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">trainee target</text>
+<rect x="893.808" y="321.18333333333334" width="75.58400000000002" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="931.6" y="331.3333333333333" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">contains days</text>
+<rect x="1511.0739999999998" y="293.81100000000004" width="110.03600000000003" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="1566.0919999999999" y="303.961" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">schedules exercises</text>
+<rect x="1176.268" y="101.85" width="65.486" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="1209.011" y="112" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">used in plan</text>
+<rect x="1960.2219999999998" y="122.18333333333331" width="95.18600000000004" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="2007.8149999999998" y="132.33333333333331" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">defines target sets</text>
+<rect x="1157.0026666666668" y="463.18333333333334" width="98.75000000000003" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="1206.3776666666668" y="473.3333333333333" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">tracked under plan</text>
+<rect x="1425.533" y="331.48333333333335" width="104.09600000000003" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="1477.581" y="341.6333333333333" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">session for plan day</text>
+<rect x="370.9509999999999" y="497.48333333333335" width="104.69000000000001" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="423.29599999999994" y="507.6333333333333" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">trainee logs session</text>
+<rect x="2300.83" y="378.48333333333335" width="133.20200000000003" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="2367.431" y="388.6333333333333" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">records set performances</text>
+<rect x="2458.9880000000003" y="122.18333333333331" width="130.23200000000003" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="2524.1040000000003" y="132.33333333333331" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">performance for target set</text>
+<rect x="242.33999999999997" y="1254.7683333333334" width="101.72" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="293.2" y="1264.9183333333335" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">trainee assessment</text>
+<rect x="240.06199999999998" y="1184.7683333333332" width="86.27600000000001" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="283.2" y="1194.9183333333333" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">coach recorded</text>
+<rect x="473.67499999999995" y="1234.7833333333333" width="72.02000000000001" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="509.68499999999995" y="1244.9333333333334" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">trainee target</text>
+<rect x="804.5649999999999" y="1632.3833333333332" width="89.84000000000002" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="849.4849999999999" y="1642.5333333333333" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">coach calculated</text>
+<rect x="761.953" y="1643.3833333333332" width="87.46400000000003" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="805.685" y="1653.5333333333333" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">coach confirmed</text>
+<rect x="854.2849999999999" y="993.7833333333334" width="110.63000000000001" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="909.5999999999999" y="1003.9333333333334" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">source biometric data</text>
+<rect x="1064.7999999999997" y="1688.6833333333332" width="64.89200000000001" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="1097.2459999999996" y="1698.8333333333333" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">trainee plan</text>
+<rect x="1100.9859999999999" y="1677.6833333333332" width="72.02000000000001" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="1136.9959999999999" y="1687.8333333333333" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">coach author</text>
+<rect x="1434.77" y="1149.1833333333334" width="121.32199999999999" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="1495.431" y="1159.3333333333335" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">derived from calculation</text>
+<rect x="1697.903" y="1053.6833333333334" width="135.578" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="1765.692" y="1063.8333333333335" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">replaces previous version</text>
+<rect x="1975.292" y="1234.6833333333334" width="118.946" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="2034.7649999999999" y="1244.8333333333335" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">contains planned meals</text>
+<rect x="2467.766" y="1262.3500000000001" width="115.97600000000003" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="2525.754" y="1272.5000000000002" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">composed of food items</text>
+<rect x="866.2480000000002" y="531.7833333333334" width="96.37400000000001" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="914.4350000000002" y="541.9333333333334" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">trainee intake meal</text>
+<rect x="2537.833" y="977.316" width="126.074" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="2600.87" y="987.466" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">references planned meal</text>
+<rect x="2966.0699999999997" y="566.7833333333334" width="131.42000000000002" height="20.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="0.5" />
+<text x="3031.7799999999997" y="576.9333333333334" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-muted)" dy="3.8499999999999996">contains logged food items</text>
+</svg>

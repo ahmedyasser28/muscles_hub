@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #090B10;
+  --color-surface-main: #171B23;
+  --color-surface-elevated: #222833;
+  --color-border-subtle: #343B46;
+  --color-text-primary: #E5E9EF;
+  --color-text-muted: #929BA8;
+  --color-text-silver: #AEB7C2;
+  --color-champagne: #D6A85F;
+  --color-champagne-hover: #C4954B;
+}
+
+:root {
+  /* Brand Palette: Metallic Night */
+  --background: #090B10;
+  --surface-main: #171B23;
+  --surface-elevated: #222833;
+  --border-subtle: #343B46;
+  
+  /* Text Tokens */
+  --text-primary: #E5E9EF;
+  --text-muted: #929BA8;
+  --text-silver: #AEB7C2;
+  
+  /* Champagne Accent */
+  --accent-champagne: #D6A85F;
+  --accent-champagne-hover: #C4954B;
+  
+  /* Semantic Tokens */
+  --semantic-success: #22C55E;
+  --semantic-warning: #F59E0B;
+  --semantic-error: #EF4444;
+  --semantic-info: #38BDF8;
+}
+
+html, body {
+  background-color: #090B10;
+  color: #E5E9EF;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Cairo", "Noto Sans Arabic", Helvetica, Arial, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Cinematic Background Gradient */
+.cinematic-bg {
+  background: radial-gradient(circle at 50% 0%, rgba(214, 168, 95, 0.05) 0%, rgba(23, 27, 35, 0.6) 50%, #090B10 100%);
+}
+
+/* RTL Specific typography and layout helpers */
+[dir="rtl"] {
+  font-family: "Cairo", "Noto Sans Arabic", "Segoe UI", Tahoma, Arial, sans-serif;
+  letter-spacing: normal;
+}
+
+/* Custom scrollbar for Dark Cinematic theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #090B10;
+}
+::-webkit-scrollbar-thumb {
+  background: #222833;
+  border: 1px solid #343B46;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #343B46;
+}
+
+/* Respect user's motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

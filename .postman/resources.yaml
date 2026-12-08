@@ -1,0 +1,7 @@
+# Use this workspace to collaborate
+workspace:
+  id: daba7890-e6ee-4c0d-8700-e744624a52f7
+
+localResources:
+  specs:
+    - ../IMPLEMENTATION/Muscles_Hub/Muscles_Hub/obj/Debug/net10.0/EndpointInfo/Muscles_Hub.json

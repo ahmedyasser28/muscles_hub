@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Muscles_Hub/Muscles_Hub.csproj" />
+  <Project Path="Muscles_Hub.Tests/Muscles_Hub.Tests.csproj" />
+</Solution>

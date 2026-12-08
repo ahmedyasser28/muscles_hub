@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Muscles Hub — Interactive Presentation</title>
+<style>
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+:root{--ob:#090B10;--gm:#171B23;--el:#222833;--st:#343B46;--tx:#E5E9EF;--t2:#929BA8;--si:#AEB7C2;--ch:#D6A85F}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+body{background:var(--ob);color:var(--tx);font:16px/1.6 "Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+.amb{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 40% at 20% 10%,#d6a85f14,transparent),radial-gradient(50% 40% at 85% 80%,#aeb7c212,transparent)}
+main{position:relative;z-index:1}
+@media(prefers-reduced-motion:reduce){.ch{opacity:1!important}}
+.ch{scroll-snap-align:start;scroll-margin-top:0;transition:opacity .6s;min-height:100vh;padding:110px 6vw 70px;display:flex;flex-direction:column;justify-content:center;max-width:1200px;margin:auto}
+.no{color:var(--ch);letter-spacing:.3em;font-size:.8rem;text-transform:uppercase}
+h1,h2{font-weight:700;letter-spacing:-.02em;line-height:1.1}
+h2{font-size:clamp(1.8rem,4.5vw,3.2rem);margin:.4rem 0 1rem;background:linear-gradient(180deg,#fff,var(--si));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--t2);max-width:760px;margin-bottom:1.6rem}
+.gold{color:var(--ch)}
+.card{background:linear-gradient(160deg,#222833cc,#171b23cc);border:1px solid var(--st);border-radius:16px;padding:1.2rem;backdrop-filter:blur(10px);box-shadow:0 10px 40px #0008,inset 0 1px #ffffff10;transition:.35s}
+.card:hover{border-color:var(--ch);transform:translateY(-4px);box-shadow:0 14px 50px #d6a85f22}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.note{color:var(--t2);font-size:.85rem;margin-top:1rem;border-left:2px solid var(--ch);padding-left:.8rem}
+/* laser button */
+.btn{--c:var(--ch);position:relative;cursor:pointer;color:var(--tx);font:600 .9rem inherit;font-family:inherit;padding:.75em 1.4em;border-radius:12px;border:2px solid transparent;
+background:linear-gradient(var(--gm),var(--gm)) padding-box,linear-gradient(135deg,#AEB7C2,var(--c)) border-box;
+box-shadow:0 0 12px color-mix(in srgb,var(--c) 40%,transparent);transition:box-shadow .3s;display:inline-flex;align-items:center;gap:.5em}
+.btn{isolation:isolate}
+.btn::before{display:none}
+.btn:hover{box-shadow:0 0 18px color-mix(in srgb,var(--c) 55%,transparent)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px;box-shadow:0 0 10px var(--c)}
+.btn.on{box-shadow:0 0 18px color-mix(in srgb,var(--c) 55%,transparent)}
+.btn.red{--c:#ff2a3d}
+.rg{display:flex;gap:.8rem;align-items:center;color:var(--t2);margin-bottom:.4rem}.rg input{flex:1;accent-color:var(--ch)}
+.bar{height:10px;border-radius:6px;background:var(--gm);border:1px solid var(--st);margin-top:1rem;overflow:hidden}.bar i{display:block;height:100%;width:10%;transition:width .6s,background .4s}
+.spr{transform-box:fill-box;transform-origin:center;animation:rot 12s linear infinite}
+.btn.big{font-size:1.1rem;padding:.9em 2.2em}
+@keyframes spin{to{--a:360deg}}
+/* nav */
+#top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:.5rem;padding:.6rem 1rem;background:#090b10d9;backdrop-filter:blur(14px);border-bottom:1px solid var(--st);flex-wrap:wrap}
+#top .btn{padding:.4em .8em;font-size:.8rem}
+#cur{flex:1;color:var(--si);font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:90px}
+#pb{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:linear-gradient(90deg,var(--si),var(--ch));box-shadow:0 0 10px var(--ch);transition:width .3s}
+#menu{position:fixed;top:56px;left:0;bottom:0;width:min(320px,86vw);z-index:49;background:#0d1016f2;border-right:1px solid var(--st);padding:1rem;transform:translateX(-105%);transition:.4s;overflow:auto;backdrop-filter:blur(14px)}
+#menu.open{transform:none}
+#menu a{display:block;padding:.5rem .7rem;border-radius:8px;color:var(--t2);text-decoration:none;font-size:.9rem}
+#menu a:hover,#menu a.act{background:var(--el);color:var(--ch)}
+#btt{position:fixed;right:1rem;bottom:1rem;z-index:50;opacity:0;pointer-events:none;transition:.3s}#btt.show{opacity:1;pointer-events:auto}
+#curtain{position:fixed;inset:0;z-index:100;background:var(--ob);display:grid;place-items:center;transition:opacity 1.2s .6s,visibility 0s 1.8s}
+#curtain.go{opacity:0;visibility:hidden}
+#curtain i{display:block;width:0;height:2px;background:linear-gradient(90deg,transparent,var(--ch),transparent);animation:ln 1.4s forwards}
+@keyframes ln{to{width:min(70vw,500px)}}
+/* hero */
+.hero{text-align:center;align-items:center}
+.hero h1{font-size:clamp(2.8rem,10vw,7rem);background:linear-gradient(180deg,#fff,var(--si) 55%,var(--ch));-webkit-background-clip:text;background-clip:text;color:transparent;display:flex;gap:.04em;flex-wrap:wrap;justify-content:center}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(60px) rotateX(70deg);animation:lt .9s forwards}
+@keyframes lt{to{opacity:1;transform:none}}
+.tag{font-size:clamp(1rem,2.4vw,1.5rem);color:var(--ch);letter-spacing:.08em;margin:1rem 0}
+.orb{position:relative;width:min(300px,70vw);aspect-ratio:1;margin:1.5rem auto}
+.orb b{position:absolute;inset:0;border:1px solid var(--st);border-radius:50%;animation:rot 14s linear infinite}
+.orb b:nth-child(2){inset:14%;animation-duration:9s;animation-direction:reverse;border-color:var(--ch)}
+.orb b:nth-child(3){inset:30%;animation-duration:6s}
+.orb b::after{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--ch);box-shadow:0 0 14px var(--ch)}
+.orb em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--si);letter-spacing:.15em;font-size:.8rem}
+@keyframes rot{to{transform:rotate(360deg)}}
+/* stepper */
+.track{display:flex;gap:0;align-items:stretch;margin:1.2rem 0;overflow-x:auto;padding:1rem .2rem}
+.nd{flex:1 0 120px;text-align:center;padding:.8rem .4rem;border:1px solid var(--st);border-radius:14px;background:var(--gm);opacity:.35;transition:.6s;font-size:.8rem}
+.nd b{display:block;font-size:1.4rem;color:var(--ch)}
+.nd.on{opacity:1}.nd.cur{border-color:var(--ch);box-shadow:0 0 24px #d6a85f44;transform:translateY(-8px) rotate(0)!important}
+.asis .nd.on{transform:rotate(var(--r)) translateY(var(--y))}
+.cn{flex:0 0 26px;align-self:center;height:3px;position:relative;background:var(--st);transition:.6s}
+.asis .cn{background:repeating-linear-gradient(90deg,#c0505088 0 4px,transparent 4px 9px);opacity:.5}
+.tobe .cn.on{background:linear-gradient(90deg,var(--si),var(--ch));box-shadow:0 0 12px var(--ch)}
+.det{min-height:90px;font-size:1.05rem}.det h3{color:var(--ch);margin-bottom:.3rem}.det p{color:var(--t2)}
+.ctl{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+.eq{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:center;margin-top:1rem}
+.eq span{padding:.6rem 1rem;border-radius:10px;border:1px solid var(--st);background:var(--el);animation:pop .6s backwards}
+.eq span.r{border-color:var(--ch);color:var(--ch);font-weight:700}.eq i{color:var(--t2);font-style:normal}
+@keyframes pop{from{opacity:0;transform:scale(.7)}}
+/* gap */
+.gp{display:grid;grid-template-columns:1fr 60px 1fr;gap:.5rem;align-items:center;margin-bottom:.7rem}
+.gp .l{border-color:#c0505066}.gp .r{border-color:#d6a85f66}
+.gp u{height:3px;background:linear-gradient(90deg,#c05050,var(--ch));background-size:200%;animation:flow 2s linear infinite;text-decoration:none;border-radius:2px}
+@keyframes flow{to{background-position:-200% 0}}
+/* scale */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-top:.8rem}
+.dots i{width:14px;height:14px;border-radius:50%;background:var(--si);opacity:0;animation:pop .5s forwards}
+.man .dots i{background:#c05050;transform:translate(var(--x),var(--y))}
+.hub .dots i{background:var(--ch);box-shadow:0 0 8px #d6a85f88}
+/* svg */
+svg text{fill:var(--tx);font:600 13px "Segoe UI",sans-serif}
+.dash{stroke-dasharray:6 8;animation:dsh 1.2s linear infinite}@keyframes dsh{to{stroke-dashoffset:-28}}
+.pulse{animation:pl 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pl{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(3)}}
+.arch .box{opacity:0;transition:.8s var(--d,0s)}.arch.in .box{opacity:1}
+.arch .ln{stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset 1.2s var(--d,0s)}.arch.in .ln{stroke-dashoffset:0;animation:dsh2 1.4s linear 2s infinite}
+@keyframes dsh2{from{stroke-dasharray:6 8;stroke-dashoffset:0}to{stroke-dasharray:6 8;stroke-dashoffset:-28}}
+/* roles & logic */
+.tabs{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1rem}
+.lst{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.5rem;list-style:none;padding:0}
+.lst li{padding:.6rem .9rem;border:1px solid var(--st);border-radius:10px;background:var(--gm);animation:pop .5s backwards}
+.lst li::before{content:"◆ ";color:var(--ch);font-size:.7rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+.chips .btn{font-size:.82rem}
+/* journey */
+.tl{position:relative;padding-left:2rem;border-left:2px solid var(--st)}
+.tl .it{position:relative;margin-bottom:.9rem}.tl .it::before{content:attr(data-n);position:absolute;left:-2.95rem;top:.7rem;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--ob);border:2px solid var(--ch);display:grid;place-items:center;font-size:.75rem;color:var(--ch)}
+.tg{font-size:.72rem;padding:.15rem .6rem;border-radius:99px;border:1px solid;margin-left:.5rem;vertical-align:middle}
+.tg.Trainee{color:#7fd0ff}.tg.Coach{color:var(--ch)}.tg.Admin{color:#c79bff}.tg.User{color:var(--si)}
+.fin{text-align:center;align-items:center}
+.fin h2{font-size:clamp(2rem,6vw,4.4rem)}
+footer{height:1px}
+@media(max-width:700px){.ch{padding:100px 5vw 50px}.gp{grid-template-columns:1fr}.gp u{height:20px;width:3px;margin:auto}.hid{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style></head><body>
+<div id="curtain"><i></i></div>
+<canvas id="bg"></canvas><div class="amb"></div>
+<header id="top">
+<button class="btn" id="mbtn" aria-label="Section menu">☰ Menu</button>
+<span id="cur">01 / 14</span>
+<button class="btn" id="prv" aria-label="Previous section">← <span class="hid">Previous</span></button>
+<button class="btn" id="nxt" aria-label="Next section"><span class="hid">Next</span> →</button>
+<button class="btn" id="fs">⛶ <span class="hid">Fullscreen</span></button>
+<button class="btn" id="rst">↺ <span class="hid">Restart</span></button>
+<div id="pb"></div></header>
+<nav id="menu" aria-label="Sections"></nav>
+<button class="btn" id="btt" aria-label="Back to top">↑</button>
+<main>
+<section class="ch hero" id="s1" data-t="Project Introduction">
+<div class="no">Chapter 01 — Project Introduction</div>
+<h1 id="ttl" aria-label="Muscles Hub"></h1>
+<p class="tag">One connected platform for every step of the fitness journey.</p>
+<div class="orb" aria-hidden="true"><b></b><b></b><b></b><em>TRAINEE · COACH · ADMIN</em></div>
+<p class="lead rv">Muscles Hub is an integrated fitness management platform connecting trainees, coaches, and administrators. It organizes the fitness journey through centralized workout management, nutrition management, progress tracking, and coach-trainee coordination.</p>
+<button class="btn big" id="start">▶ Start Presentation</button>
+</section>
+
+<section class="ch" id="s2" data-t="Problem Statement"><div class="no">Chapter 02</div><h2>The Problem</h2>
+<p class="lead">Fitness coaching and management can involve multiple disconnected processes and tools. These are the problems the project is designed to address.</p>
+<div class="grid" data-st id="prob"></div></section>
+
+<section class="ch" id="s3" data-t="AS-IS Analysis"><div class="no">Chapter 03</div><h2>AS-IS — Current Situation</h2>
+<p class="lead">Step through how a fragmented process can work without an integrated platform.</p>
+<div class="stp asis" data-k="asis"></div>
+<p class="note">This AS-IS workflow is a problem scenario, not a claim that every coach or fitness center operates identically.</p></section>
+
+<section class="ch" id="s4" data-t="Gap Analysis"><div class="no">Chapter 04</div><h2>Gap Analysis</h2>
+<p class="lead">What exists today versus what users actually need.</p><div id="gaps"></div></section>
+
+<section class="ch" id="s5" data-t="TO-BE Vision"><div class="no">Chapter 05</div><h2>TO-BE — Future Situation</h2>
+<p class="lead">Watch the workflows connect into one integrated platform.</p>
+<div class="stp tobe" data-k="tobe"></div></section>
+
+<section class="ch" id="s6" data-t="Proposed Solution"><div class="no">Chapter 06</div><h2>Proposed Solution — Muscles Hub</h2>
+<p class="lead">A connected ecosystem that links stakeholders and organizes their workflows.</p>
+<div class="grid" data-st id="sol"></div>
+<p class="note">Real application screenshots can be placed in an <b>assets/</b> folder next to this file; none are invented here.</p></section>
+
+<section class="ch" id="s7" data-t="Coaching Scalability"><div class="no">Chapter 07</div><h2>Coaching Scalability</h2>
+<p class="lead">A coach might personally manage around five trainees through manual processes, depending on time and working method. As the number grows, organizing plans, nutrition, progress, and follow-ups gets harder. Switch modes and drag the slider to compare.</p>
+<div class="card rv">
+<div class="ctl" style="margin:0 0 .8rem"><button class="btn red on" id="mM">⚠ Manual Management</button><button class="btn" id="mH">✦ With Muscles Hub</button></div>
+<label class="rg">Trainees: <b id="nv" class="gold">5</b><input type="range" id="rng" min="5" max="60" value="5" aria-label="Number of trainees"></label>
+<svg id="sv" viewBox="0 0 600 380" role="img" aria-label="Coach and trainees visualization" style="width:100%;max-height:420px"></svg>
+<div class="eq" id="sch"></div>
+<div class="bar"><i id="bf"></i></div><small style="color:var(--t2)">Illustrative follow-up effort — not a measured result.</small></div>
+<p class="note">Five is an illustrative example, not a verified statistic. Muscles Hub helps coaches organize and follow up at scale; it does not replace personal attention or provide unlimited capacity.</p></section>
+
+<section class="ch" id="s8" data-t="Location-Independent Coaching"><div class="no">Chapter 08</div><h2>Location-Independent Coaching</h2>
+<p class="lead">Trainees should not be limited to coaches who are physically close to them.</p>
+<svg viewBox="0 0 800 330" role="img" aria-label="Trainee and coach in different places connected through Muscles Hub" style="width:100%;max-height:420px">
+<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#AEB7C2"/><stop offset="1" stop-color="#D6A85F"/></linearGradient></defs>
+<g fill="#343B46">
+<script>document.currentScript.parentNode.innerHTML=Array.from({length:130},(_,i)=>`<circle cx="${30+(i%26)*29}" cy="${25+Math.floor(i/26)*58}" r="2"/>`).join("")</script></g>
+<path class="dash" d="M120 230 Q400 20 680 100" fill="none" stroke="url(#g)" stroke-width="3"/>
+<circle cx="120" cy="230" r="14" fill="#AEB7C2"/><circle class="pulse" cx="120" cy="230" r="14" fill="#AEB7C2"/>
+<circle cx="680" cy="100" r="14" fill="#D6A85F"/><circle class="pulse" cx="680" cy="100" r="14" fill="#D6A85F"/>
+<rect x="335" y="55" width="130" height="38" rx="10" fill="#171B23" stroke="#D6A85F"/><text x="400" y="79" text-anchor="middle">Muscles Hub</text>
+<text x="120" y="270" text-anchor="middle">Trainee · City A</text><text x="680" y="140" text-anchor="middle">Coach · another city / country</text></svg>
+<div class="eq"><span>Workout plans</span><span>Nutrition information</span><span>Progress management</span></div>
+<h3 class="gold" style="text-align:center;margin-top:1.5rem">Great coaching should not be limited by geographical boundaries.</h3></section>
+
+<section class="ch" id="s9" data-t="System Architecture"><div class="no">Chapter 09</div><h2>System Architecture</h2>
+<svg class="arch rv" viewBox="0 0 800 420" role="img" aria-label="Architecture diagram" style="width:100%;max-height:480px">
+<g stroke="#D6A85F" stroke-width="2.5" fill="none"><path class="ln" style="--d:.6s" d="M210 110 V170 H340 V190"/><path class="ln" style="--d:.9s" d="M590 110 V170 H460 V190"/><path class="ln" style="--d:1.2s" d="M400 290 V330"/></g>
+<g class="box" style="--d:.1s"><rect x="60" y="30" width="300" height="80" rx="14" fill="#222833" stroke="#AEB7C2"/><text x="210" y="65" text-anchor="middle">Web Application</text><text x="210" y="88" text-anchor="middle" fill="#929BA8">Next.js</text></g>
+<g class="box" style="--d:.3s"><rect x="440" y="30" width="300" height="80" rx="14" fill="#222833" stroke="#AEB7C2"/><text x="590" y="65" text-anchor="middle">Mobile Application</text><text x="590" y="88" text-anchor="middle">React Native · Expo</text></g>
+<g class="box" style="--d:.8s"><rect x="200" y="190" width="400" height="100" rx="14" fill="#171B23" stroke="#D6A85F" stroke-width="2"/><text x="400" y="222" text-anchor="middle">ASP.NET Core .NET 10 Web API</text><text x="400" y="248" text-anchor="middle">Business logic · Authentication</text><text x="400" y="268" text-anchor="middle">Authorization · Data operations</text></g>
+<g class="box" style="--d:1.4s"><rect x="280" y="330" width="240" height="70" rx="14" fill="#222833" stroke="#AEB7C2"/><text x="400" y="360" text-anchor="middle">Microsoft SQL Server</text><text x="400" y="381" text-anchor="middle" fill="#929BA8">Application data</text></g></svg></section>
+
+<section class="ch" id="s10" data-t="Stakeholders and Modules"><div class="no">Chapter 10</div><h2>Stakeholders and Modules</h2>
+<p class="lead">Select a role to explore its main responsibilities.</p><div class="tabs" id="rtabs"></div><ul class="lst" id="rlst"></ul></section>
+
+<section class="ch" id="s11" data-t="Core Business Logic"><div class="no">Chapter 11</div><h2>Core Business Logic</h2>
+<p class="lead">Select a rule to see it explained.</p><div class="chips" id="chips"></div><div class="card" id="bl" aria-live="polite" style="min-height:90px"></div></section>
+
+<section class="ch" id="s12" data-t="User Journey"><div class="no">Chapter 12</div><h2>User Journey</h2><div class="tl" id="tl"></div></section>
+
+<section class="ch" id="s13" data-t="Expected Business Value"><div class="no">Chapter 13</div><h2>Expected Business Value</h2>
+<p class="lead">The value the platform aims to provide.</p><div class="grid" data-st id="val"></div>
+
+<section class="ch fin" id="s14" data-t="Conclusion"><div class="no">Chapter 14 — Conclusion and Future Vision</div>
+<h2>More than an app.</h2>
+<p class="lead rv" style="font-size:1.2rem">Muscles Hub is more than a workout management application. It is a connected fitness management ecosystem designed to bring trainees, coaches, and administrators together in one organized platform.</p>
+<div class="orb" aria-hidden="true"><b></b><b></b><b></b><em>MUSCLES HUB</em></div>
+<p class="tag">Train connected. Coach without limits.</p>
+<button class="btn big" id="rst2">↺ Restart Presentation</button></section>
+</main><footer></footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+/* data */
+const PROB=["Workout plans may be managed separately","Nutrition information may be tracked independently","Body assessments and progress records may be scattered","Coach-trainee coordination can become difficult","Coaches may spend significant time on administrative follow-up","Trainees may struggle to see overall progress in one place","Administrators may lack centralized visibility"];
+const ASIS=[["Trainee Onboarding","A trainee joins a coaching process. Information may be collected and managed through separate channels."],["Workout Management","The coach prepares and shares workout plans. Updates and follow-up may require manual coordination."],["Nutrition Management","Nutrition calculations, meal plans, and food tracking may be handled separately."],["Progress Monitoring","Body measurements, assessments, and progress records may be stored in different places."],["Coach-Trainee Coordination","Following up with multiple trainees can create administrative overhead; organizing requests and relationships may become difficult."],["Administrative Oversight","Managing users, roles, complaints, and platform activities may require separate processes."]];
+const TOBE=[["Registration & Profiles","Trainees and coaches have organized accounts and profiles, with access according to their role."],["Coach-Trainee Relationships","Trainees can find and request coaches; relationships and assignment requests are organized."],["Workout Management","Coaches create and manage workout plans; trainees access plans and track workout sessions."],["Nutrition Management","Coaches manage assessments, calculations, nutrition plans, and meals; trainees access nutrition information and manage food intake."],["Progress Tracking","Trainees follow workout, nutrition, and progress information in one platform."],["Centralized Administration","Administrators manage users, roles, relationships, complaints, and platform operations."]];
+const RES={asis:[["Fragmented Information"],["Manual Coordination"],["Limited Centralization"],["Inefficient Management Experience",1]],tobe:[["One Connected Platform"],["Organized Workflows"],["Better Visibility"],["More Efficient Coaching Management",1]]};
+const GAPS=[["Fragmented information","Centralized fitness information"],["Manual workout coordination","Organized workout management"],["Disconnected nutrition tracking","Integrated nutrition management"],["Scattered progress records","Unified progress monitoring"],["Difficult trainee follow-up","Structured coach-trainee relationships"],["Administrative complexity","Centralized administration"],["Geographical dependency","Location-independent coaching"]];
+const SOL=[["Web Application","Next.js"],["Native Mobile Application","React Native with Expo"],["Centralized Backend API","ASP.NET Core .NET 10"],["Shared Database","Microsoft SQL Server"]];
+const ROLES={Trainee:["Profile management","Coach discovery and assignment requests","Workout plans and workout tracking","Nutrition information","Food intake tracking","Progress monitoring","Complaints"],Coach:["Coach profile management","Trainee management","Coach-trainee relationships","Workout plan creation and management","Exercise library","InBody assessments","Nutrition calculations and plans","Meal management","Follow-up with trainees"],Admin:["User management","Role management and Coach promotion","Complaint management","Relationship oversight","Administrative monitoring"]};
+const BL={"Role-Based Access Control":"Each user's access depends on their role: Trainee, Coach, or Admin.","Coach-Trainee Relationships":"Trainees and coaches are linked through organized relationships.","Assignment Requests & Statuses":"A trainee requests a coach; the request and the relationship move through statuses.","Workout Plans & Tracking":"Coaches create and manage plans; trainees follow them and track sessions.","BMR & TDEE":"Nutrition calculations use BMR and TDEE as the basis for planning.","Macronutrients":"Macronutrient calculations support the nutrition plan.","InBody Assessments":"Coaches manage InBody assessments for their trainees.","Nutrition Plans & Meals":"Coaches build nutrition plans and manage meals.","Food Intake Tracking":"Trainees record and manage what they eat.","Progress Monitoring":"Workout, nutrition, and progress information is followed in one place.","Complaint Workflows":"Trainees submit complaints; administrators manage them.","Administrative Permissions":"Admins manage users, roles, Coach promotion, and oversee relationships."};
+const JR=[["User registers","User"],["User signs in","User"],["User completes their profile","User"],["Trainee discovers and requests a coach","Trainee"],["Coach accepts the assignment request","Coach"],["Coach creates a workout plan","Coach"],["Coach creates nutrition information and plans","Coach"],["Trainee follows workouts and records food intake","Trainee"],["Trainee monitors progress","Trainee"],["Admin oversees platform users and operations","Admin"]];
+const VAL=["Centralized fitness information","Better organization of coaching workflows","Reduced manual administrative effort","More scalable coaching operations","Location-independent coaching relationships","Better progress visibility","More structured workout and nutrition management","Clearer responsibilities for each stakeholder","Access through web and mobile applications"];
+/* render */
+const card=(h,p)=>`<div class="card">${h}${p?`<p style="color:var(--t2)">${p}</p>`:""}</div>`;
+$("#prob").innerHTML=PROB.map((t,i)=>card(`<b class="gold">0${i+1}</b><br>${t}`)).join("");
+$("#gaps").innerHTML=GAPS.map(g=>`<div class="gp rv"><div class="card l">${g[0]}</div><u></u><div class="card r">${g[1]}</div></div>`).join("");
+$("#sol").innerHTML=SOL.map(s=>card(`<h3>${s[0]}</h3>`,s[1])).join("");
+$("#tl").innerHTML=JR.map((j,i)=>`<div class="it rv" data-n="${i+1}"><div class="card" style="padding:.7rem 1rem">${j[0]}<span class="tg ${j[1]}">${j[1]}</span></div></div>`).join("");
+$("#val").innerHTML=VAL.map(v=>card(`<span class="gold">✦</span> ${v}`)).join("");
+$("#ttl").innerHTML=[..."MUSCLES HUB"].map((c,i)=>`<span style="animation-delay:${1.6+i*.07}s">${c==" "?"&nbsp;":c}</span>`).join("");
+$$("[data-st]").forEach(c=>[...c.children].forEach((e,i)=>{e.classList.add("rv");e.style.setProperty("--d",i*.08+"s")}));
+/* roles */
+const rt=$("#rtabs");let role="Trainee";
+function showRole(r){role=r;$$("#rtabs .btn").forEach(b=>b.classList.toggle("on",b.dataset.r==r));$("#rlst").innerHTML=ROLES[r].map((x,i)=>`<li style="animation-delay:${i*.05}s">${x}</li>`).join("")}
+Object.keys(ROLES).forEach(r=>{const b=document.createElement("button");b.className="btn";b.dataset.r=r;b.textContent=r;b.onclick=()=>{showRole(r)};rt.append(b)});showRole("Trainee");
+/* logic */
+Object.keys(BL).forEach((k,i)=>{const b=document.createElement("button");b.className="btn";b.textContent=k;b.onclick=()=>{$$("#chips .btn").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#bl").innerHTML=`<h3 class="gold">${k}</h3><p>${BL[k]}</p>`};$("#chips").append(b);if(!i)b.click()});
+/* steppers */
+$$(".stp").forEach(el=>{const k=el.dataset.k,S=k=="asis"?ASIS:TOBE;let n=-1,tm;
+el.innerHTML=`<div class="track">${S.map((s,i)=>`${i?'<span class="cn"></span>':""}<div class="nd" style="--r:${(i*37%9)-4}deg;--y:${(i*17%5)*4}px"><b>${i+1}</b>${s[0]}</div>`).join("")}</div><div class="det" aria-live="polite"></div><div class="eq"></div><div class="ctl"><button class="btn">← Previous step</button><button class="btn">Next step →</button><button class="btn">▶ Autoplay</button></div>`;
+const [bp,bn,ba]=el.querySelectorAll(".ctl .btn"),nds=el.querySelectorAll(".nd"),cns=el.querySelectorAll(".cn"),det=el.querySelector(".det"),eq=el.querySelector(".eq");
+function go(i){n=Math.max(-1,Math.min(S.length,i));nds.forEach((d,j)=>{d.classList.toggle("on",j<=n);d.classList.toggle("cur",j==n)});cns.forEach((c,j)=>c.classList.toggle("on",j<n));
+det.innerHTML=n<0?"<p>Press Next step to begin.</p>":n<S.length?`<h3>Step ${n+1} — ${S[n][0]}</h3><p>${S[n][1]}</p>`:`<h3>${k=="asis"?"The result":"The transformation"}</h3>`;
+eq.innerHTML=n==S.length?RES[k].map((r,j)=>(j?`<i>${j==3?"=":k=="asis"?"+":"→"}</i>`:"")+`<span class="${r[1]?"r":""}" style="animation-delay:${j*.35}s">${r[0]}</span>`).join(""):"";if(n==S.length&&k=="tobe")eq.innerHTML+=`<p class="note" style="flex-basis:100%;text-align:center;border:0">AS-IS: scattered, manual, fragmented → TO-BE: connected, organized, centralized.</p>`}
+bn.onclick=()=>{stop();go(n+1)};bp.onclick=()=>{stop();go(n-1)};
+function stop(){clearInterval(tm);tm=0;ba.textContent="▶ Autoplay"}
+function play(){if(n>=S.length)go(-1);ba.textContent="❚❚ Pause";go(n+1);tm=setInterval(()=>{n>=S.length?stop():go(n+1)},2600)}
+ba.onclick=()=>tm?stop():play();go(-1);
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();if(!RM)setTimeout(play,500)}},{threshold:.5}).observe(el)});
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
+$$(".rv,.arch").forEach(e=>io.observe(e));
+/* nav */
+const secs=$$(".ch"),menu=$("#menu");let idx=0;
+menu.innerHTML=secs.map((s,i)=>`<a href="#${s.id}">${String(i+1).padStart(2,"0")} · ${s.dataset.t}</a>`).join("");
+menu.onclick=()=>menu.classList.remove("open");
+$("#mbtn").onclick=()=>menu.classList.toggle("open");
+const goTo=i=>{i=Math.max(0,Math.min(13,i));secs[i].scrollIntoView({behavior:RM?"auto":"smooth"})};
+function upd(){const y=scrollY+innerHeight*.4;secs.forEach((s,i)=>{if(s.offsetTop<=y)idx=i});
+$("#cur").textContent=`${String(idx+1).padStart(2,"0")} / 14 · ${secs[idx].dataset.t}`;
+$("#pb").style.width=(scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)*100)+"%";
+$("#btt").classList.toggle("show",scrollY>600);$$("#menu a").forEach((a,i)=>a.classList.toggle("act",i==idx));secs.forEach((x,i)=>x.style.opacity=i==idx?1:.35)}
+addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();
+$("#nxt").onclick=()=>goTo(idx+1);$("#prv").onclick=()=>goTo(idx-1);
+$("#start").onclick=()=>goTo(1);$("#btt").onclick=()=>goTo(0);
+const restart=()=>{scrollTo({top:0,behavior:RM?"auto":"smooth"});$$(".stp .btn:nth-child(1)").forEach(b=>b.click())};
+$("#rst").onclick=restart;$("#rst2").onclick=restart;
+$("#fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{});
+addEventListener("keydown",e=>{if(e.target.closest("button")&&e.key==" ")return;
+if(["ArrowRight","ArrowDown","PageDown"].includes(e.key)){e.preventDefault();goTo(idx+1)}
+else if(["ArrowLeft","ArrowUp","PageUp"].includes(e.key)){e.preventDefault();goTo(idx-1)}
+else if(e.key=="Home")goTo(0);else if(e.key=="End")goTo(13);else if(e.key=="Escape")menu.classList.remove("open")});
+/* magnetic buttons + click feedback */
+if(0)$$(".btn").forEach(b=>{b.addEventListener("mousemove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.12}px,${(e.clientY-r.top-r.height/2)*.18}px)`});b.addEventListener("mouseleave",()=>b.style.transform="")});
+/* particles */
+(function(){const c=$("#bg"),x=c.getContext("2d");let W,H,P=[];const R=()=>{W=c.width=innerWidth;H=c.height=innerHeight};R();addEventListener("resize",R);
+P=Array.from({length:70},()=>({x:Math.random()*2e3,y:Math.random()*1200,r:Math.random()*1.8+.4,v:Math.random()*.3+.05,g:Math.random()<.2}));
+function f(){x.clearRect(0,0,W,H);P.forEach(p=>{p.y-=p.v;if(p.y<0){p.y=H;p.x=Math.random()*W}x.beginPath();x.arc(p.x%W,p.y-scrollY*.05*p.r%H,p.r,0,7);x.fillStyle=p.g?"rgba(214,168,95,.6)":"rgba(174,183,194,.35)";x.fill()});if(!RM)requestAnimationFrame(f)}f()})();
+/* scalability */
+(function(){let mode="m",N=5;const sv=$("#sv"),rd=i=>((i*9301+49297)%233280)/233280;
+function pt(i,n){const inner=n>28?Math.round(n*.4):0;let a,r;if(i<inner){a=6.2832*i/inner;r=100}else{const m=n-inner;a=6.2832*(i-inner)/m+.15;r=n>28?165:150}return[300+r*1.6*Math.cos(a),190+r*1.05*Math.sin(a)]}
+function draw(){const m=mode=="m",c=m?"#ff2a3d":"#D6A85F",P=Array.from({length:N},(_,i)=>pt(i,N));let h="";
+if(m){P.forEach((q,i)=>h+=`<path class="dash" d="M300 190 Q${rd(i+1)*600} ${rd(i+7)*380} ${q[0]} ${q[1]}" fill="none" stroke="${c}" stroke-opacity=".55" stroke-width="1.6"/>`);
+for(let i=0;i<Math.floor(N*.6);i++){const a=P[i%N],b=P[Math.floor(rd(i+3)*N)];h+=`<path d="M${a[0]} ${a[1]} L${b[0]} ${b[1]}" stroke="${c}" stroke-opacity=".2" fill="none"/>`}}
+else{h+=`<circle class="spr" cx="300" cy="190" r="48" fill="none" stroke="${c}" stroke-dasharray="4 6"/>`;P.forEach(q=>h+=`<line class="dash" x1="300" y1="190" x2="${q[0]}" y2="${q[1]}" stroke="${c}" stroke-opacity=".6" stroke-width="1.5"/>`)}
+P.forEach((q,i)=>h+=`<circle cx="${q[0]}" cy="${q[1]}" r="${N>40?5:7}" fill="${c}" ${m&&i>=5?'fill-opacity=".45"':""}/>`);
+h+=`<circle cx="300" cy="190" r="24" fill="#171B23" stroke="${c}" stroke-width="2.5"/><text x="300" y="195" text-anchor="middle">Coach</text>`;
+if(!m)h+=`<text x="300" y="250" text-anchor="middle" fill="${c}">Muscles Hub</text>`;
+sv.innerHTML=h;
+$("#sch").innerHTML=(m?["Separate records","Repeated manual tasks","Harder follow-up as numbers grow"]:["Centralized trainee information","Organized workout plans","Structured nutrition management","Progress visibility","Organized coach-trainee relationships","Easier follow-up"]).map(t=>`<span class="${m?"":"r"}" style="${m?"border-color:#ff2a3d88":""}">${t}</span>`).join("");
+const f=(N-5)/55;$("#bf").style.width=(m?10+f*88:15+f*20)+"%";$("#bf").style.background=m?"linear-gradient(90deg,#ff2a3d88,#ff2a3d)":"linear-gradient(90deg,#AEB7C2,#D6A85F)";$("#nv").textContent=N}
+$("#mM").onclick=()=>{mode="m";$("#mM").classList.add("on");$("#mH").classList.remove("on");draw()};
+$("#mH").onclick=()=>{mode="h";$("#mH").classList.add("on");$("#mM").classList.remove("on");draw()};
+$("#rng").oninput=e=>{N=+e.target.value;draw()};draw()})();
+/* opening */
+addEventListener("load",()=>setTimeout(()=>$("#curtain").classList.add("go"),RM?100:1400));
+</script></body></html>

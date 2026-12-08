@@ -1,0 +1,6 @@
+@Muscles_Hub_HostAddress = http://localhost:5137
+
+GET {{Muscles_Hub_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
